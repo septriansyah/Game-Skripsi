@@ -5,6 +5,7 @@ import { NODES, PHASES } from '../game/data';
 import { Lup } from '../components/Art';
 import { Modal } from '../components/ui';
 import { pct, isLive, ago, currentLabel, finalScore, toCSV } from './stats';
+import { Leaderboard, rankGroups } from '../components/Guide';
 
 function Bars({ rows, color = '#3B6FE0', max, suffix = '' }) {
   const m = max || Math.max(1, ...rows.map((r) => r.v));
@@ -19,7 +20,7 @@ function Bars({ rows, color = '#3B6FE0', max, suffix = '' }) {
 export default function ClassView({ base = '/guru', backLabel = 'Kelas saya' }) {
   const { code } = useParams(); const nav = useNavigate();
   const [cls, setCls] = useState(undefined); const [groups, setGroups] = useState([]);
-  const [proj, setProj] = useState(false); const [, tick] = useState(0);
+  const [proj, setProj] = useState(false); const [projView, setProjView] = useState('code'); const [, tick] = useState(0);
   useEffect(() => watchClass(code, setCls), [code]);
   useEffect(() => watchGroups(code, setGroups), [code]);
   useEffect(() => { const i = setInterval(() => tick((x) => x + 1), 30000); return () => clearInterval(i); }, []);
@@ -39,6 +40,15 @@ export default function ClassView({ base = '/guru', backLabel = 'Kelas saya' }) 
     return { n, avg, fin, wrong, galat, steps, errs, predDone: predDone.length, predOk, help };
   }, [groups]);
 
+  // Papan peringkat: dihitung di sini lalu disimpan ke dokumen kelas agar bisa dibaca siswa.
+  const board = useMemo(() => rankGroups(groups), [groups]);
+  useEffect(() => {
+    if (!cls) return;
+    if (JSON.stringify(cls.board || []) === JSON.stringify(board)) return;
+    const t = setTimeout(() => { updateClass(code, { board }).catch(() => {}); }, 800);
+    return () => clearTimeout(t);
+  }, [board, cls, code]);
+
   if (cls === undefined) return <Lup size={60} />;
   if (cls === null) return <p>Kelas tidak ditemukan. <Link to={base}>Kembali</Link></p>;
   const exportCSV = () => { const b = new Blob([toCSV(cls, groups)], { type: 'text/csv;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `Nilai-Kasus2-${cls.name.replace(/[^\w-]+/g, '_')}.csv`; document.body.appendChild(a); a.click(); a.remove(); };
@@ -48,7 +58,7 @@ export default function ClassView({ base = '/guru', backLabel = 'Kelas saya' }) 
     <>
       <div className="dash-head">
         <div><Link to={base} className="muted" style={{ fontWeight: 800, fontSize: 14 }}>← {backLabel}</Link><span className="label" style={{ display: 'block', marginTop: 6 }}>Kasus 2 · Harga Kacau di Gerai Kopdes</span><h2>{cls.name}</h2></div>
-        <div className="row"><div className="code-big" aria-label="Kode kelas">{cls.code}</div><button className="btn ghost sm" type="button" onClick={() => setProj(true)}>Tampilkan di proyektor</button><button className="btn sm" type="button" onClick={exportCSV} disabled={!groups.length}>Unduh nilai (CSV)</button></div>
+        <div className="row"><div className="code-big" aria-label="Kode kelas">{cls.code}</div><button className="btn ghost sm" type="button" onClick={() => { setProjView('code'); setProj(true); }}>Tampilkan di proyektor</button><Link className="btn ghost sm" to="/panduan/guru">Panduan guru</Link><button className="btn sm" type="button" onClick={exportCSV} disabled={!groups.length}>Unduh nilai (CSV)</button></div>
       </div>
 
       <div className="card" style={{ marginBottom: 18 }}>
@@ -80,6 +90,12 @@ export default function ClassView({ base = '/guru', backLabel = 'Kelas saya' }) 
         </div>
       </div>
 
+      <div className="card" style={{ marginBottom: 18 }}>
+        <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ fontWeight: 900 }}>Papan peringkat</b><button className="btn ghost sm" type="button" onClick={() => { setProjView('rank'); setProj(true); }} disabled={!groups.length}>Tampilkan peringkat di proyektor</button></div>
+        <span className="muted" style={{ fontSize: 13, fontWeight: 700 }}>Urut berdasarkan XP, lalu langkah selesai dan lencana. Peringkat ini juga tampil di papan siswa selama dashboard ini terbuka.</span>
+        <Leaderboard rows={board.slice(0, 10)} empty="Belum ada kelompok." />
+      </div>
+
       <div className="card">
         <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ fontWeight: 900 }}>Kelompok ({groups.length})</b><span className="muted" style={{ fontSize: 13, fontWeight: 700 }}>Data diperbarui langsung. Klik baris untuk melihat LKPD dan memberi nilai.</span></div>
         {groups.length === 0 ? <p className="muted" style={{ fontWeight: 700 }}>Belum ada kelompok. Minta siswa membuka menu "Saya siswa" lalu memasukkan kode <b>{cls.code}</b>.</p> : (
@@ -99,11 +115,20 @@ export default function ClassView({ base = '/guru', backLabel = 'Kelas saya' }) 
       </div>
 
       {proj && (
-        <Modal tone="info" onClose={() => setProj(false)}>
-          <span className="label">Masuk ke Kasus 2 · menu "Saya siswa"</span>
-          <div style={{ font: '800 clamp(56px,12vw,110px)/1 var(--f-code)', letterSpacing: '.12em' }}>{cls.code}</div>
-          <p>{cls.name} · Fase dibuka 1–{cls.maxPhase || 1}</p>
-          <div className="btns"><button className="btn" type="button" onClick={() => setProj(false)}>Tutup</button></div>
+        <Modal tone="info" wide={projView === 'rank'} onClose={() => setProj(false)}>
+          {projView === 'rank' ? <>
+            <span className="label">Papan peringkat · {cls.name}</span>
+            <h3>Kelompok terbaik</h3>
+            <div style={{ width: '100%', textAlign: 'left' }}><Leaderboard big rows={board.slice(0, 10)} /></div>
+          </> : <>
+            <span className="label">Masuk ke Kasus 2 · menu "Saya siswa"</span>
+            <div style={{ font: '800 clamp(56px,12vw,110px)/1 var(--f-code)', letterSpacing: '.12em' }}>{cls.code}</div>
+            <p>{cls.name} · Fase dibuka 1–{cls.maxPhase || 1}</p>
+          </>}
+          <div className="btns">
+            <button className="btn ghost" type="button" onClick={() => setProjView(projView === 'rank' ? 'code' : 'rank')}>{projView === 'rank' ? 'Tampilkan kode kelas' : 'Tampilkan peringkat'}</button>
+            <button className="btn" type="button" onClick={() => setProj(false)}>Tutup</button>
+          </div>
         </Modal>
       )}
     </>

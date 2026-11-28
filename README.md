@@ -63,6 +63,14 @@ Aturan di `firestore.rules`:
 - Siswa (akun anonim) hanya bisa membaca dan menulis dokumen kelompoknya sendiri, dan tidak bisa mengubah `grading`.
 - Guru (akun email) hanya bisa mengelola kelas miliknya.
 
+## Panduan, materi, dan indikator GBL
+
+- `#/panduan/siswa` dan `#/panduan/guru`: panduan penggunaan. Panduan siswa juga muncul otomatis saat kelompok pertama kali masuk (tombol **Panduan** di HUD), panduan guru tampil di halaman "Kelas saya".
+- `#/panduan/materi`: tujuan pembelajaran, ringkasan DML, skema tabel, glosarium. Siswa juga bisa membuka **Materi** dari HUD.
+- `#/panduan/gbl`: indikator game-based learning (Prensky, Malone, gamifikasi) dan elemen multimedia.
+- `#/panduan/tentang`: identitas aplikasi, hak cipta aset, daftar pustaka. Nama pengembang diatur di `src/game/guide.js` (`CREDITS`).
+- **Papan peringkat:** dashboard guru menghitung peringkat (XP → langkah → lencana) dan menyimpannya di `classes/{code}.board`, sehingga siswa bisa melihatnya tanpa mengubah `firestore.rules`. Peringkat diperbarui selama dashboard guru terbuka.
+
 ## Admin
 
 Halaman admin tidak ditautkan dari mana pun. Buka langsung `…/#/admin`, lalu masuk dengan `admin@kasusql.app`

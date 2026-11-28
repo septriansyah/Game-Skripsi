@@ -31,7 +31,7 @@ export default function Student() {
         <label className="q"><b>Anggota</b><input className="inp" id="gmem" value={f.members} onChange={(e) => setF({ ...f, members: e.target.value })} placeholder="pisahkan dengan koma" /></label>
         {err && <div className="err">{err}</div>}
         <button className="btn block" type="submit" disabled={busy}>{busy ? 'Menghubungkan…' : 'Mulai penyelidikan'}</button>
-        <Link to="/" className="muted" style={{ fontWeight: 800, fontSize: 14 }}>← Kembali</Link>
+        <div className="row" style={{ justifyContent: 'space-between' }}><Link to="/" className="muted" style={{ fontWeight: 800, fontSize: 14 }}>← Kembali</Link><Link to="/panduan/siswa" style={{ fontWeight: 800, fontSize: 14 }}>Panduan siswa</Link></div>
       </form>
     </div></div>
   );

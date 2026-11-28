@@ -7,9 +7,11 @@ import { FormA1, FormA2, FormA5, FormA6 } from './Forms';
 import Mission from './Mission';
 import Lkpd from './Lkpd';
 import Rest from './Rest';
+import { StudentGuideModal, MateriModal, Leaderboard } from '../components/Guide';
 
-function Hud({ onHome, onLeave }) {
-  const { g, cls } = useGame();
+function Hud({ onHome, onLeave, onGuide, onMateri }) {
+  const { g, cls, update } = useGame();
+  const sfxOn = g.sfx !== false;
   return (
     <header className="top">
       <button className="logo" type="button" onClick={onHome}><span className="l"><Lup mood="senang" /></span>Kasus<b>QL</b></button>
@@ -19,6 +21,9 @@ function Hud({ onHome, onLeave }) {
         <span className="stat" title="Lencana"><span style={{ width: 20, height: 20, borderRadius: 6, background: '#0F9E9E', display: 'grid', placeItems: 'center' }}><svg style={{ width: 14, height: 14 }}><use href="#i-badge" /></svg></span><span>{g.badges.length}</span></span>
         <span className={'stat'} title="Sidik jari (nyawa)"><svg><use href="#i-print" /></svg><span>{g.life}</span></span>
       </div>
+      <button className="btn ghost sm" type="button" onClick={onGuide}>Panduan</button>
+      <button className="btn ghost sm" type="button" onClick={onMateri}>Materi</button>
+      <button className="btn ghost sm" type="button" aria-pressed={sfxOn} title="Efek suara" onClick={() => update((d) => { d.sfx = !sfxOn; })}>{sfxOn ? 'Suara: on' : 'Suara: off'}</button>
       <button className="btn ghost sm" type="button" onClick={onLeave}>Keluar</button>
     </header>
   );
@@ -81,6 +86,10 @@ function Board({ open }) {
         </div>
         {g.grading?.note && <div className="card" style={{ borderColor: 'var(--clue)' }}><h3>Catatan guru</h3><p style={{ whiteSpace: 'pre-wrap', fontWeight: 700 }}>{g.grading.note}</p></div>}
         <div className="card">
+          <h3>Papan peringkat kelas</h3>
+          <Leaderboard rows={cls?.board} me={g.uid || g.id} empty="Peringkat muncul saat dashboard guru dibuka." />
+        </div>
+        <div className="card">
           <h3>Lencana</h3>
           <div className="badges">{BADGES.map((b) => <div key={b.id} className={'bdg' + (g.badges.includes(b.id) ? '' : ' off')} style={{ '--c': b.c, '--d': b.d }} title={b.desc}><div className="m"><svg><use href="#i-badge" /></svg></div>{b.name}</div>)}</div>
         </div>
@@ -93,6 +102,8 @@ function Board({ open }) {
 export default function Game({ onLeave }) {
   const { g, cls, toast, sound, flush, update } = useGame();
   const [screen, setScreen] = useState({ s: 'board' });
+  const [pop, setPop] = useState(null); // 'guide' | 'materi'
+  useEffect(() => { if (g && !g.seenGuide) setPop('guide'); }, [g && g.seenGuide]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { window.scrollTo(0, 0); }, [screen]);
   if (cls === null) return <div className="center-page"><div className="auth-card"><h2>Kelas tidak ditemukan</h2><p>Kelas ini sudah dihapus guru.</p><button className="btn" type="button" onClick={onLeave}>Kembali</button></div></div>;
   if (!g || cls === undefined) return <div className="center-page"><Lup size={90} /></div>;
@@ -122,5 +133,13 @@ export default function Game({ onLeave }) {
     case 'rest': body = <Rest onBack={nav.onExit} />; break;
     default: body = <Board open={open} />;
   }
-  return <div className="app"><Hud onHome={nav.onExit} onLeave={onLeave} />{body}</div>;
+  const closeGuide = () => { setPop(null); if (!g.seenGuide) update((d) => { d.seenGuide = true; }, true); };
+  return (
+    <div className="app">
+      <Hud onHome={nav.onExit} onLeave={onLeave} onGuide={() => setPop('guide')} onMateri={() => setPop('materi')} />
+      {body}
+      {pop === 'guide' && <StudentGuideModal onClose={closeGuide} />}
+      {pop === 'materi' && <MateriModal onClose={() => setPop(null)} />}
+    </div>
+  );
 }

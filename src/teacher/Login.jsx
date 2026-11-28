@@ -30,7 +30,7 @@ export default function Login() {
         {err && <div className="err">{err}</div>}
         <button className="btn block" type="submit" disabled={busy}>{busy ? 'Memproses…' : tab === 'up' ? 'Buat akun' : 'Masuk'}</button>
         {MODE === 'demo' && <div className="demo-note">Mode demo: akun & data hanya tersimpan di browser ini. Isi file .env dengan konfigurasi Firebase untuk dipakai satu kelas.</div>}
-        <Link to="/" className="muted" style={{ fontWeight: 800, fontSize: 14 }}>← Kembali</Link>
+        <div className="row" style={{ justifyContent: 'space-between' }}><Link to="/" className="muted" style={{ fontWeight: 800, fontSize: 14 }}>← Kembali</Link><Link to="/panduan/guru" style={{ fontWeight: 800, fontSize: 14 }}>Panduan guru</Link></div>
       </form>
     </div></div>
   );
