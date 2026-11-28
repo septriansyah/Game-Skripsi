@@ -2,15 +2,13 @@ import React, { useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Lup } from '../components/Art';
 import { GuideSteps, MateriCards, Glossary } from '../components/Guide';
-import { GUIDE_STUDENT, GUIDE_TEACHER, TEACHER_FLOW, OBJECTIVES, GBL, MEDIA, REFS, ASSETS, CREDITS } from '../game/guide';
+import { GUIDE_STUDENT, GUIDE_TEACHER, TEACHER_FLOW, OBJECTIVES } from '../game/guide';
 import { PHASES } from '../game/data';
 
 const TABS = [
   ['siswa', 'Panduan siswa'],
   ['guru', 'Panduan guru'],
   ['materi', 'Tujuan & materi'],
-  ['gbl', 'Indikator GBL'],
-  ['tentang', 'Tentang & kredit'],
 ];
 
 function Siswa() {
@@ -84,66 +82,11 @@ function Materi() {
   );
 }
 
-function Gbl() {
-  return (
-    <>
-      <p className="muted" style={{ fontWeight: 700 }}>Daftar indikator game-based learning dan tempat setiap indikator diterapkan di KasusQL Kasus 2.</p>
-      {GBL.map((g) => (
-        <div className="card" key={g.group}>
-          <h3>{g.group}</h3>
-          <div className="lk-wrap"><table className="lk"><tbody>
-            <tr><th>Indikator</th><th>Penerapan di game</th><th>Status</th></tr>
-            {g.items.map(([a, b]) => <tr key={a}><td style={{ fontWeight: 900, minWidth: 150 }}>{a}</td><td>{b}</td><td><span className="ok-tag">Ada</span></td></tr>)}
-          </tbody></table></div>
-        </div>
-      ))}
-      <div className="card">
-        <h3>Elemen multimedia</h3>
-        <div className="lk-wrap"><table className="lk"><tbody>
-          <tr><th>Elemen</th><th>Wujud di aplikasi</th></tr>
-          {MEDIA.map(([a, b]) => <tr key={a}><td style={{ fontWeight: 900 }}>{a}</td><td>{b}</td></tr>)}
-        </tbody></table></div>
-      </div>
-    </>
-  );
-}
-
-function Tentang() {
-  return (
-    <>
-      <div className="card">
-        <h3>{CREDITS.app}</h3>
-        <p style={{ fontWeight: 700 }}>{CREDITS.purpose}</p>
-        <div className="lk-wrap"><table className="lk"><tbody>
-          <tr><td style={{ fontWeight: 900, width: 160 }}>Pengembang</td><td>{CREDITS.developer} · {CREDITS.role}</td></tr>
-          <tr><td style={{ fontWeight: 900 }}>Versi</td><td>{CREDITS.version}</td></tr>
-          <tr><td style={{ fontWeight: 900 }}>Sasaran</td><td>Peserta didik SMA/SMK yang mempelajari Basis Data (perintah DML), dan guru pengampu</td></tr>
-          <tr><td style={{ fontWeight: 900 }}>Model pembelajaran</td><td>Problem Based Learning 5 fase dengan LKPD terintegrasi</td></tr>
-          <tr><td style={{ fontWeight: 900 }}>Teknologi</td><td>React + Vite, Firebase Authentication & Cloud Firestore, di-hosting di Vercel</td></tr>
-          <tr><td style={{ fontWeight: 900 }}>Perangkat</td><td>Browser modern (Chrome, Edge, Firefox, Safari) di laptop, tablet, atau ponsel. Tidak perlu instalasi.</td></tr>
-        </tbody></table></div>
-      </div>
-      <div className="card">
-        <h3>Hak cipta dan aset</h3>
-        <div className="lk-wrap"><table className="lk"><tbody>
-          <tr><th>Aset</th><th>Sumber / lisensi</th></tr>
-          {ASSETS.map(([a, b]) => <tr key={a}><td style={{ fontWeight: 800 }}>{a}</td><td>{b}</td></tr>)}
-        </tbody></table></div>
-        <p className="muted" style={{ fontWeight: 700, fontSize: 14 }}>© {CREDITS.year} {CREDITS.developer}. Digunakan untuk keperluan pendidikan. Nama tokoh, koperasi, dan data produk adalah fiktif.</p>
-      </div>
-      <div className="card">
-        <h3>Daftar pustaka</h3>
-        <ul className="plain refs">{REFS.map((r) => <li key={r}>{r}</li>)}</ul>
-      </div>
-    </>
-  );
-}
-
 export default function Info() {
   const { tab = 'siswa' } = useParams(); const nav = useNavigate();
   const cur = TABS.find(([k]) => k === tab) ? tab : 'siswa';
   useEffect(() => { window.scrollTo(0, 0); }, [cur]);
-  const Body = { siswa: Siswa, guru: Guru, materi: Materi, gbl: Gbl, tentang: Tentang }[cur];
+  const Body = { siswa: Siswa, guru: Guru, materi: Materi }[cur];
   return (
     <div className="app">
       <header className="top">

@@ -20,8 +20,6 @@ function Landing() {
           <div className="landing-links">
             <Link className="btn lamp sm" to="/panduan/siswa">Panduan penggunaan</Link>
             <Link className="btn ghost sm" to="/panduan/materi">Tujuan & materi</Link>
-            <Link className="btn ghost sm" to="/panduan/gbl">Indikator GBL</Link>
-            <Link className="btn ghost sm" to="/panduan/tentang">Tentang & kredit</Link>
           </div>
           {MODE === 'demo' && <div className="demo-note" style={{ marginTop: 16 }}>Mode demo aktif: data tersimpan di browser ini dan tersinkron antar-tab. Buka dashboard guru di satu tab dan game siswa di tab lain untuk mencoba.</div>}
         </div>
