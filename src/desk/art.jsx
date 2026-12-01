@@ -1,7 +1,6 @@
 import React from 'react';
 import { lupMarkup } from '../components/Art';
 import { PEOPLE } from './cases';
-import wallUrl from './wallpaper-kopdes.jpg';
 
 const INK = '#1D2540';
 const Sack = ({ x, y, w = 120, h = 80, c = '#EDE3C8', d = '#CDBF9C', band = '#C23B3F' }) => (
@@ -13,12 +12,97 @@ const Sack = ({ x, y, w = 120, h = 80, c = '#EDE3C8', d = '#CDBF9C', band = '#C2
 );
 
 /* ======================= WALLPAPER ======================= */
-// Satu latar untuk semua kasus: Koperasi Desa Merah Putih di padang rumput, Si Lup di pojok kanan bawah.
+// Satu latar vektor untuk semua kasus: Koperasi Desa Merah Putih di bukit hijau. Tajam di layar ukuran apa pun.
+const Cloud = ({ x, y, s = 1, o = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <ellipse cx="0" cy="18" rx="92" ry="26" fill="#E6F0FB" />
+    <circle cx="-44" cy="6" r="30" fill="#fff" /><circle cx="-6" cy="-10" r="40" fill="#fff" /><circle cx="38" cy="2" r="32" fill="#fff" /><circle cx="70" cy="14" r="20" fill="#fff" />
+    <ellipse cx="0" cy="22" rx="88" ry="16" fill="#fff" />
+  </g>
+);
+const Streak = ({ x, y, w, r = -8, o = 0.75 }) => <ellipse cx={x} cy={y} rx={w} ry={w / 12} fill="#fff" opacity={o} filter="url(#kd-soft)" transform={`rotate(${r} ${x} ${y})`} />;
+const KopLogo = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M0 -22 L24 -2 V22 H-24 V-2Z" fill="#C8102E" />
+    <path d="M0 -12 L13 0 V14 H-13 V0Z" fill="#fff" />
+    <rect x="-5" y="2" width="10" height="12" fill="#C8102E" />
+  </g>
+);
+function KopdesScene() {
+  return (
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" className="wall-svg">
+      <defs>
+        <filter id="kd-soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="14" /></filter>
+        <linearGradient id="kd-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0B4FC4" /><stop offset=".45" stopColor="#2F7BE3" /><stop offset=".72" stopColor="#7DB4F0" /><stop offset="1" stopColor="#CFE4F7" /></linearGradient>
+        <linearGradient id="kd-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6CC43A" /><stop offset=".5" stopColor="#3E9A22" /><stop offset="1" stopColor="#2D7A18" /></linearGradient>
+        <linearGradient id="kd-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4FA82A" /><stop offset="1" stopColor="#23631A" /></linearGradient>
+        <linearGradient id="kd-light" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity=".22" /><stop offset=".6" stopColor="#fff" stopOpacity="0" /></linearGradient>
+        <linearGradient id="kd-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#DCDDE2" /><stop offset="1" stopColor="#C4C6CE" /></linearGradient>
+      </defs>
+      {/* langit dan awan */}
+      <rect width="1600" height="900" fill="url(#kd-sky)" />
+      <Streak x={260} y={70} w={260} r={-10} o={0.45} /><Streak x={760} y={140} w={320} r={12} o={0.5} /><Streak x={1200} y={70} w={280} r={-5} o={0.4} /><Streak x={1000} y={240} w={220} r={8} o={0.3} />
+      <Cloud x={380} y={250} s={0.8} /><Cloud x={850} y={300} s={1.05} /><Cloud x={1300} y={200} s={0.9} /><Cloud x={1520} y={360} s={0.7} o={0.95} /><Cloud x={560} y={420} s={0.6} o={0.9} /><Cloud x={1120} y={430} s={0.75} o={0.95} />
+      {/* gunung jauh */}
+      <path d="M1040 570 L1180 520 L1260 548 L1360 500 L1480 540 L1600 515 V600 H1040Z" fill="#7C9FC6" opacity=".75" />
+      {/* bukit utama */}
+      <path d="M0 610 C 260 520, 560 500, 900 560 C 1120 600, 1340 590, 1600 580 V900 H0Z" fill="url(#kd-hill)" />
+      <path d="M0 610 C 260 520, 560 500, 900 560 C 700 540, 300 560, 0 660Z" fill="url(#kd-light)" />
+      {/* barisan pohon di belakang kantor */}
+      {[[1090, 585, 30], [1130, 570, 38], [1180, 582, 28], [1250, 566, 42], [1310, 584, 30], [1370, 572, 36], [1430, 590, 26]].map(([x, y, r], i) => <g key={i}><rect x={x - 3} y={y} width="6" height="30" fill="#4A3A24" /><circle cx={x} cy={y} r={r} fill={i % 2 ? '#2E6B1F' : '#3A7D26'} /><circle cx={x - r / 3} cy={y - r / 3} r={r / 2.4} fill="#4E9431" opacity=".7" /></g>)}
+      {/* lereng depan */}
+      <path d="M0 760 C 380 690, 900 700, 1600 730 V900 H0Z" fill="url(#kd-front)" />
+      {Array.from({ length: 120 }, (_, i) => { const x = (i * 137) % 1600; const y = 740 + ((i * 53) % 150); return <path key={i} d={`M${x} ${y} l4 -14 M${x + 6} ${y} l-2 -11`} stroke="#5DB338" strokeWidth="2" opacity=".45" strokeLinecap="round" />; })}
+
+      {/* tiang dan bendera merah putih */}
+      <rect x="716" y="432" width="7" height="282" fill="#E8E8EC" /><rect x="719" y="432" width="2" height="282" fill="#A9ABB4" /><circle cx="719.5" cy="430" r="7" fill="#D9B44A" />
+      <path d="M723 442 C 760 432, 790 452, 830 440 V476 C 790 488, 760 468, 723 478Z" fill="#E0202E" />
+      <path d="M723 478 C 760 468, 790 488, 830 476 V512 C 790 524, 760 504, 723 514Z" fill="#FBFBFD" />
+      <path d="M723 442 C 760 432, 790 452, 830 440 V512 C 790 524, 760 504, 723 514Z" fill="none" stroke="#C9CBD3" strokeWidth="1" />
+
+      {/* gedung Koperasi Desa Merah Putih */}
+      <g transform="translate(780 0)">
+        <ellipse cx="190" cy="718" rx="250" ry="16" fill="#1F5A14" opacity=".35" />
+        {/* dinding samping (perspektif) */}
+        <path d="M300 520 L400 548 V706 L300 712Z" fill="url(#kd-side)" />
+        <path d="M300 506 L410 538 L404 552 L300 522Z" fill="#B8202C" />
+        <rect x="318" y="580" width="30" height="40" fill="#7A2A2A" /><rect x="358" y="590" width="26" height="36" fill="#7A2A2A" />
+        {/* dinding depan dengan atap pelana */}
+        <path d="M60 560 L180 440 L300 560 V712 H60Z" fill="#F7F7F9" />
+        <path d="M44 566 L180 428 L316 566" fill="none" stroke="#C8102E" strokeWidth="16" strokeLinejoin="round" strokeLinecap="round" />
+        <path d="M44 566 L180 428 L316 566" fill="none" stroke="#9E0C22" strokeWidth="4" strokeLinejoin="round" transform="translate(0 7)" opacity=".5" />
+        {/* papan nama di gevel */}
+        <KopLogo x={180} y={505} s={1.1} />
+        <text x="180" y="560" textAnchor="middle" fontFamily="Lilita One, sans-serif" fontSize="22" fill="#C8102E">KOPERASI</text>
+        <text x="180" y="584" textAnchor="middle" fontFamily="Lilita One, sans-serif" fontSize="17" fill="#C8102E">DESA MERAH PUTIH</text>
+        {/* teras */}
+        <rect x="48" y="598" width="264" height="14" fill="#C8102E" /><rect x="48" y="612" width="264" height="5" fill="#9E0C22" />
+        {[70, 130, 230, 290].map((x) => <rect key={x} x={x - 6} y="617" width="12" height="88" fill="#FBFBFD" stroke="#D5D6DC" />)}
+        <rect x="150" y="634" width="60" height="78" fill="#8E1B24" /><path d="M180 634 V712" stroke="#6E141B" strokeWidth="2" />
+        <rect x="88" y="640" width="40" height="38" fill="#8E1B24" /><rect x="232" y="640" width="40" height="38" fill="#8E1B24" />
+        <path d="M88 659 H128 M108 640 V678 M232 659 H272 M252 640 V678" stroke="#C9A0A4" strokeWidth="2" />
+        <rect x="44" y="696" width="272" height="16" fill="#C8102E" /><rect x="34" y="710" width="292" height="8" fill="#D9D9DE" />
+        {[[40, 700], [330, 702]].map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="16" fill="#3E8A26" /><circle cx={x + 14} cy={y + 4} r="11" fill="#2F7020" /></g>)}
+      </g>
+
+      {/* papan penunjuk di halaman */}
+      <g transform="translate(1176 590)">
+        <rect x="14" y="70" width="8" height="64" fill="#7A2A2A" /><rect x="92" y="70" width="8" height="64" fill="#7A2A2A" />
+        <rect x="0" y="0" width="114" height="80" rx="4" fill="#C8102E" /><rect x="6" y="6" width="102" height="68" rx="2" fill="#FBFBFD" />
+        <KopLogo x={57} y={28} s={0.62} />
+        <text x="57" y="54" textAnchor="middle" fontFamily="Lilita One, sans-serif" fontSize="11" fill="#C8102E">KOPERASI DESA</text>
+        <text x="57" y="67" textAnchor="middle" fontFamily="Lilita One, sans-serif" fontSize="11" fill="#C8102E">MERAH PUTIH</text>
+        <ellipse cx="57" cy="134" rx="60" ry="8" fill="#1F5A14" opacity=".35" />
+      </g>
+    </svg>
+  );
+}
+
 const LUP_MOOD = { c1: 'kaget', c2: 'bingung', c3: 'senang', c4: 'netral', done: 'menang' };
 export function Wallpaper({ className, mood = 'senang', lup = true }) {
   return (
     <div className={'wall ' + (className || '')} aria-hidden="true">
-      <img className="wall-img" src={wallUrl} alt="" />
+      <KopdesScene />
       {lup && <svg className="wall-lup" viewBox="0 0 120 120" dangerouslySetInnerHTML={{ __html: lupMarkup(LUP_MOOD[mood] || mood) }} />}
     </div>
   );
