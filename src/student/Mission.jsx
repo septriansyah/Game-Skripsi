@@ -129,7 +129,7 @@ export default function Mission({ id, nav }) {
         doWrong(n > e ? `Hasilmu ${n} baris, terlalu banyak. Saring hanya kategori Elektronik.` : n < e ? `Hasilmu cuma ${n} baris. Cek nilai WHERE-nya.` : 'Tampilkan kolom id atau nama supaya produknya terlihat.', n > e ? 'Terlalu banyak baris' : n < e ? 'Baris kurang / WHERE keliru' : 'Kolom kurang');
         return;
       }
-      toast('SELECT tidak mengubah data. Bagus untuk mengecek sebelum dan sesudah!', 'i-glass'); sound('pop'); return;
+      toast('SELECT tidak mengubah data. Bagus untuk mengecek sebelum dan sesudah.', 'i-glass'); sound('pop'); return;
     }
     if (sandbox) {
       showProduk(res.shown, res.marks, 'produk · UJI COBA (akan di-ROLLBACK)', res.aff);
@@ -230,7 +230,7 @@ export default function Mission({ id, nav }) {
             <div className={'tb-cat ' + cc} key={n}><span className="label"><i />{n}</span>
               {L.map((k) => { const d = DEF[k]; return <button key={k} type="button" className={'blk ' + d.cat} onClick={() => addBlock(k)}><span className="kw">{d.kw || k}</span>{d.slots.filter((s) => typeof s !== 'string').slice(0, 3).map((_, i) => <span key={i} className="pill">…</span>)}</button>; })}
             </div>) : null; })}
-          <p className="muted" style={{ fontSize: 12.5, fontWeight: 700 }}>{id === 'm1' ? 'Blok DML terbuka mulai Misi 2.' : 'Blok merah bergaris = perintah yang bisa menghapus data. Hati-hati.'}</p>
+          <p className="muted" style={{ fontSize: 12, fontWeight: 500 }}>{id === 'm1' ? 'Blok DML terbuka mulai Misi 2.' : 'Blok merah bergaris = perintah yang bisa menghapus data. Hati-hati.'}</p>
         </aside>
 
         <div className="bench">
@@ -269,10 +269,10 @@ export default function Mission({ id, nav }) {
                   <span className="n">4</span>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     <p>a. Berdasarkan kedua bukti tersebut, apa peran klausa WHERE pada perintah UPDATE dan DELETE?</p>
-                    <span className="muted" style={{ fontSize: 13, fontWeight: 700 }}>Pilih dulu jawaban yang paling tepat:</span>
+                    <span className="muted" style={{ fontSize: 13, fontWeight: 500 }}>Pilih dulu jawaban yang paling tepat:</span>
                     <div className="mc">{A4_MC.map(([k, t]) => <button key={k} type="button" className={'opt' + (a4.mc === k ? (k === 'batas' ? ' right' : ' wrong') : '')} onClick={() => { update((d) => { d.lk.a4.mc = k; }); sound(k === 'batas' ? 'ok' : 'bad'); }}>{t}</button>)}</div>
-                    {a4.mc && a4.mc !== 'batas' && <span style={{ color: 'var(--blood)', fontWeight: 800, fontSize: 13.5 }}>Belum tepat. Lihat lagi: Kueri A mengubah berapa baris, Kueri B berapa?</span>}
-                    <span className="muted" style={{ fontSize: 13, fontWeight: 700 }}>Lalu jelaskan dengan kalimatmu. Ketuk kalimat pembuka kalau bingung:</span>
+                    {a4.mc && a4.mc !== 'batas' && <span style={{ color: 'var(--blood)', fontWeight: 500, fontSize: 14 }}>Belum tepat. Lihat lagi: Kueri A mengubah berapa baris, Kueri B berapa?</span>}
+                    <span className="muted" style={{ fontSize: 13, fontWeight: 500 }}>Lalu jelaskan dengan kalimatmu. Ketuk kalimat pembuka kalau bingung:</span>
                     <div className="starter">{A4_STARTERS_A.map((s) => <button key={s} type="button" onClick={() => appendTo('a', s)}>{s}</button>)}</div>
                     <textarea className={'ta' + (a4Tried && !ok3(a4.a) ? ' miss' : '')} rows={3} value={a4.a} onChange={(e) => update((d) => { d.lk.a4.a = e.target.value; })} />
                     <p>b. Kaitkan kesimpulanmu dengan insiden pada memo. Apa yang seharusnya dilakukan anggota tim tersebut?</p>
@@ -322,7 +322,7 @@ export default function Mission({ id, nav }) {
               )}
 
               <div className="run-row">
-                {wrong > 0 && <span className="muted" style={{ fontSize: 13, fontWeight: 800 }}>Percobaan salah: {wrong}</span>}
+                {wrong > 0 && <span className="muted" style={{ fontSize: 13, fontWeight: 500 }}>Percobaan salah: {wrong}</span>}
                 <span className="grow" />
                 <button className="btn ghost sm" type="button" onClick={() => { if (!solved) { setStack([]); setHint(null); } }}>Kosongkan</button>
                 {isFin && <button className="btn night sm" type="button" onClick={addSeq}>Masukkan ke rangkaian</button>}
@@ -330,7 +330,7 @@ export default function Mission({ id, nav }) {
                 {hint && (
                   <div className="hint" role="status">
                     <div className="hint-top"><Lup mood="bingung" /><div><b>Belum tepat</b><p>{hint.msg}</p></div></div>
-                    <div className="more" style={{ fontFamily: 'var(--f-body)', fontWeight: 700, fontSize: 13.5, whiteSpace: 'normal' }}>💡 {hint.tip}</div>
+                    <div className="more" style={{ fontFamily: 'var(--f-body)', fontWeight: 500, fontSize: 14, whiteSpace: 'normal' }}>💡 {hint.tip}</div>
                     {hint.showAns && <div className="more">{m.more}</div>}
                     <span className="cost"><svg><use href="#i-print" /></svg>−1 sidik jari · sisa {hint.life}</span>
                     <div className="row">
@@ -401,7 +401,7 @@ function Solved({ id, m, res, tot, onNext }) {
     setTried(true);
     if (!ok3(rec.what) || (id === 'm3' && !ok3(g.lk.a3.explain))) return;
     const order = ['m1', 'm2', 'm3', 'm4', 'a4']; const next = order[order.indexOf(id) + 1];
-    onNext({ title: m.title.split('·')[0].trim() + ' selesai!', text: 'Catatan otomatis masuk ke Buku kerja: kueri, jumlah baris terpengaruh, dan catatanmu.', next });
+    onNext({ title: m.title.split('·')[0].trim() + ' selesai', text: 'Catatan otomatis masuk ke Buku kerja: kueri, jumlah baris terpengaruh, dan catatanmu.', next });
   };
   return (
     <div className="result">

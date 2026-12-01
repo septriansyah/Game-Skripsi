@@ -25,13 +25,13 @@ export default function Student() {
       <form className="auth-card" onSubmit={join}>
         <div className="row" style={{ justifyContent: 'space-between' }}><Lup size={64} /><span className={'mode-pill' + (MODE === 'firebase' ? ' fb' : '')}>{MODE === 'firebase' ? 'Terhubung Firebase' : 'Mode demo'}</span></div>
         <h2>Masuk ke Kasus 2</h2>
-        <p className="muted" style={{ fontWeight: 700 }}>Minta kode kelas dari guru. Satu perangkat dipakai satu kelompok.</p>
+        <p className="muted" style={{ fontWeight: 500 }}>Minta kode kelas dari guru. Satu perangkat dipakai satu kelompok.</p>
         <label className="q"><b>Kode kelas</b><input className="inp" id="code" value={f.code} onChange={(e) => setF({ ...f, code: e.target.value.toUpperCase() })} placeholder="contoh: K7M2QX" autoComplete="off" style={{ fontFamily: 'var(--f-code)', letterSpacing: '.12em', fontSize: 20 }} /></label>
         <label className="q"><b>Nama kelompok</b><input className="inp" id="gname" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="contoh: Kelompok 3" /></label>
         <label className="q"><b>Anggota</b><input className="inp" id="gmem" value={f.members} onChange={(e) => setF({ ...f, members: e.target.value })} placeholder="pisahkan dengan koma" /></label>
         {err && <div className="err">{err}</div>}
         <button className="btn block" type="submit" disabled={busy}>{busy ? 'Menghubungkan…' : 'Mulai penyelidikan'}</button>
-        <div className="row" style={{ justifyContent: 'space-between' }}><Link to="/" className="muted" style={{ fontWeight: 800, fontSize: 14 }}>← Kembali</Link><Link to="/panduan/siswa" style={{ fontWeight: 800, fontSize: 14 }}>Panduan siswa</Link></div>
+        <div className="row" style={{ justifyContent: 'space-between' }}><Link to="/" className="muted" style={{ fontWeight: 500, fontSize: 14 }}>← Kembali</Link><Link to="/panduan/siswa" style={{ fontWeight: 500, fontSize: 14 }}>Panduan siswa</Link></div>
       </form>
     </div></div>
   );

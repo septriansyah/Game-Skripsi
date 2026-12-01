@@ -2,7 +2,7 @@
 
 /* ---------------- PANDUAN SISWA ---------------- */
 export const GUIDE_STUDENT = [
-  { t: 'Masuk ke kelas', d: 'Pilih "Saya siswa". Isi kode kelas 6 huruf dari guru, nama kelompok, dan nama anggota. Satu perangkat dipakai satu kelompok.', ic: 'i-glass' },
+  { t: 'Masuk ke kelas', d: 'Pilih "Masuk sebagai siswa". Isi kode kelas 6 huruf dari guru, nama kelompok, dan nama anggota. Satu perangkat dipakai satu kelompok.', ic: 'i-glass' },
   { t: 'Baca papan penyelidikan', d: 'Ikuti pin dari kiri atas sampai Misi Akhir. Pin kuning adalah langkahmu sekarang. Pin bergembok berarti langkah sebelumnya belum selesai atau fasenya belum dibuka guru.', ic: 'i-table' },
   { t: 'Fase 1–2: pahami masalah', d: 'Baca memo insiden dan dengarkan narasi tokoh (tombol "Suara narasi"). Isi Aktivitas 1 (masalah yang ditemukan) dan Aktivitas 2 (rencana 4 langkah).', ic: 'i-speaker' },
   { t: 'Fase 3: susun kueri dari blok', d: 'Ketuk blok di "Kotak blok" untuk menambahkannya ke area kerja, pilih nilai di setiap slot, lalu tekan "Jalankan". Nyalakan "Mode uji coba" untuk mencoba tanpa mengubah data.', ic: 'i-check' },
@@ -14,9 +14,9 @@ export const GUIDE_STUDENT = [
 
 /* ---------------- PANDUAN GURU ---------------- */
 export const GUIDE_TEACHER = [
-  { t: 'Daftar atau masuk', d: 'Pilih "Saya guru", lalu buat akun dengan nama, email, dan kata sandi (minimal 6 karakter). Berikutnya cukup masuk dengan email yang sama.', ic: 'i-teacher' },
+  { t: 'Daftar atau masuk', d: 'Buka "Dashboard guru", lalu buat akun dengan nama, email, dan kata sandi (minimal 6 karakter). Berikutnya cukup masuk dengan email yang sama.', ic: 'i-teacher' },
   { t: 'Buat kelas', d: 'Isi nama kelas (contoh: XI RPL 2 · Basis Data) lalu tekan "Buat kelas". Sistem membuat kode kelas 6 huruf yang unik.', ic: 'i-table' },
-  { t: 'Bagikan kode', d: 'Tekan "Tampilkan di proyektor" agar kode terbaca dari belakang kelas. Siswa masuk lewat "Saya siswa" dengan kode itu.', ic: 'i-glass' },
+  { t: 'Bagikan kode', d: 'Tekan "Tampilkan di proyektor" agar kode terbaca dari belakang kelas. Siswa masuk lewat "Masuk sebagai siswa" dengan kode itu.', ic: 'i-glass' },
   { t: 'Atur fase (sintaks PBL)', d: 'Di "Kendali fase", buka Fase 1 sampai 5 sesuai jalannya pembelajaran. Siswa tidak bisa melewati fase yang belum dibuka.', ic: 'i-lock' },
   { t: 'Pantau langsung', d: 'Dashboard menampilkan progres 9 langkah, XP, sidik jari, kesalahan paling sering, prediksi Misi 3, dan kelompok yang perlu bantuan. Papan peringkat ikut tampil di layar siswa selama dashboard terbuka.', ic: 'i-star' },
   { t: 'Bantu yang tertinggal', d: 'Aktifkan "Izinkan tombol Lihat jawaban" bila banyak kelompok buntu. Tombol itu muncul setelah 2 kali salah di satu misi.', ic: 'i-speaker' },

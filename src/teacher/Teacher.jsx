@@ -21,20 +21,20 @@ function Classes({ t }) {
         <div className="row">{!guide && <button className="btn ghost sm" type="button" onClick={() => toggleGuide(true)}>Tampilkan panduan</button>}<Link className="btn ghost sm" to="/panduan/guru">Panduan lengkap</Link></div></div>
       {guide && (
         <div className="card" style={{ marginBottom: 18, borderColor: 'var(--lamp-d)' }}>
-          <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ fontWeight: 900 }}>Panduan penggunaan untuk guru</b><button className="btn ghost sm" type="button" onClick={() => toggleGuide(false)}>Sembunyikan</button></div>
+          <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ fontWeight: 600 }}>Panduan penggunaan untuk guru</b><button className="btn ghost sm" type="button" onClick={() => toggleGuide(false)}>Sembunyikan</button></div>
           <GuideSteps steps={GUIDE_TEACHER} />
         </div>
       )}
       <form className="card" onSubmit={make} style={{ marginBottom: 18 }}>
-        <b style={{ fontWeight: 900 }}>Buat kelas baru</b>
+        <b style={{ fontWeight: 600 }}>Buat kelas baru</b>
         <div className="row"><input className="inp" id="cname" style={{ flex: 1, minWidth: 200 }} placeholder="contoh: XI RPL 2 · Basis Data" value={name} onChange={(e) => setName(e.target.value)} /><button className="btn" type="submit" disabled={busy}>Buat kelas</button></div>
-        <span className="muted" style={{ fontSize: 13, fontWeight: 700 }}>Setelah dibuat, bagikan kode kelas ke siswa. Mereka masuk lewat menu "Saya siswa".</span>
+        <span className="muted" style={{ fontSize: 13, fontWeight: 500 }}>Setelah dibuat, bagikan kode kelas ke siswa. Mereka masuk lewat menu "Masuk sebagai siswa".</span>
       </form>
-      {list === null ? <Lup size={60} /> : list.length === 0 ? <p className="muted" style={{ fontWeight: 700 }}>Belum ada kelas.</p> : (
+      {list === null ? <Lup size={60} /> : list.length === 0 ? <p className="muted" style={{ fontWeight: 500 }}>Belum ada kelas.</p> : (
         <div className="class-list">{list.map((c) => (
           <button key={c.code} type="button" className="class-card" onClick={() => nav('/guru/' + c.code)}>
             <span className="label">Kasus 2 · Fase dibuka 1–{c.maxPhase || 1}</span><b>{c.name}</b><code>{c.code}</code>
-            <span className="muted" style={{ fontSize: 12.5, fontWeight: 700 }}>Dibuat {new Date(c.createdAt).toLocaleDateString('id-ID')}</span>
+            <span className="muted" style={{ fontSize: 12, fontWeight: 500 }}>Dibuat {new Date(c.createdAt).toLocaleDateString('id-ID')}</span>
           </button>))}</div>
       )}
     </>
@@ -53,7 +53,7 @@ export default function Teacher() {
         <span className="chip" style={{ '--c': 'var(--night)' }}>Dashboard guru</span>
         <Link className="btn ghost sm" to="/panduan/guru">Panduan</Link>
         <span className={'mode-pill' + (MODE === 'firebase' ? ' fb' : '')}>{MODE === 'firebase' ? 'Firebase' : 'Mode demo'}</span>
-        <span style={{ fontWeight: 800 }}>{t.name}</span>
+        <span style={{ fontWeight: 500 }}>{t.name}</span>
         <button className="btn ghost sm" type="button" onClick={teacherSignOut}>Keluar</button>
       </header>
       <Routes>

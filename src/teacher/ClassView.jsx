@@ -57,16 +57,16 @@ export default function ClassView({ base = '/guru', backLabel = 'Kelas saya' }) 
   return (
     <>
       <div className="dash-head">
-        <div><Link to={base} className="muted" style={{ fontWeight: 800, fontSize: 14 }}>← {backLabel}</Link><span className="label" style={{ display: 'block', marginTop: 6 }}>Kasus 2 · Harga Kacau di Gerai Kopdes</span><h2>{cls.name}</h2></div>
+        <div><Link to={base} className="muted" style={{ fontWeight: 500, fontSize: 14 }}>← {backLabel}</Link><span className="label" style={{ display: 'block', marginTop: 6 }}>Kasus 2 · Harga Kacau di Gerai Kopdes</span><h2>{cls.name}</h2></div>
         <div className="row"><div className="code-big" aria-label="Kode kelas">{cls.code}</div><button className="btn ghost sm" type="button" onClick={() => { setProjView('code'); setProj(true); }}>Tampilkan di proyektor</button><Link className="btn ghost sm" to="/panduan/guru">Panduan guru</Link><button className="btn sm" type="button" onClick={exportCSV} disabled={!groups.length}>Unduh nilai (CSV)</button></div>
       </div>
 
       <div className="card" style={{ marginBottom: 18 }}>
-        <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ fontWeight: 900 }}>Kendali fase (sintaks PBL)</b><span className="muted" style={{ fontSize: 13, fontWeight: 700 }}>Siswa hanya bisa mengerjakan sampai fase yang dibuka.</span></div>
+        <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ fontWeight: 600 }}>Kendali fase (sintaks PBL)</b><span className="muted" style={{ fontSize: 13, fontWeight: 500 }}>Siswa hanya bisa mengerjakan sampai fase yang dibuka.</span></div>
         <div className="pace">{PHASES.map((p) => (
           <button key={p.n} type="button" className={(p.n <= (cls.maxPhase || 1) ? 'on' : '') + (p.n === (cls.maxPhase || 1) ? ' cur' : '')} aria-pressed={p.n <= (cls.maxPhase || 1)} onClick={() => updateClass(code, { maxPhase: p.n })}>
             <b>Fase {p.n}</b><small>{p.name} · {p.act}</small></button>))}</div>
-        <label className="row" style={{ gap: 10, fontWeight: 800, fontSize: 14 }}>
+        <label className="row" style={{ gap: 10, fontWeight: 500, fontSize: 14 }}>
           <button className="switch" type="button" role="switch" aria-checked={!!cls.showKey} aria-label="Izinkan lihat jawaban" onClick={() => updateClass(code, { showKey: !cls.showKey })} />
           Izinkan tombol "Lihat jawaban" setelah 2 kali salah di satu misi
         </label>
@@ -80,36 +80,36 @@ export default function ClassView({ base = '/guru', backLabel = 'Kelas saya' }) 
       </div>
 
       <div className="dash-grid">
-        <div className="card"><b style={{ fontWeight: 900 }}>Kelompok yang menyelesaikan tiap langkah</b><Bars rows={s.steps} max={Math.max(1, s.n)} color="#2DB36B" /></div>
-        <div className="card"><b style={{ fontWeight: 900 }}>Kesalahan paling sering</b>
-          {s.errs.length ? <Bars rows={s.errs} color="#E0474C" suffix="×" /> : <span className="muted" style={{ fontWeight: 700 }}>Belum ada kesalahan tercatat.</span>}
+        <div className="card"><b style={{ fontWeight: 600 }}>Kelompok yang menyelesaikan tiap langkah</b><Bars rows={s.steps} max={Math.max(1, s.n)} color="#2DB36B" /></div>
+        <div className="card"><b style={{ fontWeight: 600 }}>Kesalahan paling sering</b>
+          {s.errs.length ? <Bars rows={s.errs} color="#E0474C" suffix="×" /> : <span className="muted" style={{ fontWeight: 500 }}>Belum ada kesalahan tercatat.</span>}
           <div className="row" style={{ gap: 16, marginTop: 6 }}>
-            <span style={{ fontWeight: 800, fontSize: 14 }}>Prediksi Misi 3 tepat: {s.predOk}/{s.predDone}</span>
-            {s.help.length > 0 && <span className="chip" style={{ '--c': 'var(--blood)' }}>Perlu bantuan: {s.help.map((g) => g.name).join(', ')}</span>}
+            <span style={{ fontWeight: 500, fontSize: 14 }}>Prediksi Misi 3 tepat: {s.predOk}/{s.predDone}</span>
+            {s.help.length > 0 && <span className="chip warn">Perlu bantuan: {s.help.map((g) => g.name).join(', ')}</span>}
           </div>
         </div>
       </div>
 
       <div className="card" style={{ marginBottom: 18 }}>
-        <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ fontWeight: 900 }}>Papan peringkat</b><button className="btn ghost sm" type="button" onClick={() => { setProjView('rank'); setProj(true); }} disabled={!groups.length}>Tampilkan peringkat di proyektor</button></div>
-        <span className="muted" style={{ fontSize: 13, fontWeight: 700 }}>Urut berdasarkan XP, lalu langkah selesai dan lencana. Peringkat ini juga tampil di papan siswa selama dashboard ini terbuka.</span>
+        <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ fontWeight: 600 }}>Papan peringkat</b><button className="btn ghost sm" type="button" onClick={() => { setProjView('rank'); setProj(true); }} disabled={!groups.length}>Tampilkan peringkat di proyektor</button></div>
+        <span className="muted" style={{ fontSize: 13, fontWeight: 500 }}>Urut berdasarkan XP, lalu langkah selesai dan lencana. Peringkat ini juga tampil di papan siswa selama dashboard ini terbuka.</span>
         <Leaderboard rows={board.slice(0, 10)} empty="Belum ada kelompok." />
       </div>
 
       <div className="card">
-        <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ fontWeight: 900 }}>Kelompok ({groups.length})</b><span className="muted" style={{ fontSize: 13, fontWeight: 700 }}>Data diperbarui langsung. Klik baris untuk melihat LKPD dan memberi nilai.</span></div>
-        {groups.length === 0 ? <p className="muted" style={{ fontWeight: 700 }}>Belum ada kelompok. Minta siswa membuka menu "Saya siswa" lalu memasukkan kode <b>{cls.code}</b>.</p> : (
+        <div className="row" style={{ justifyContent: 'space-between' }}><b style={{ fontWeight: 600 }}>Kelompok ({groups.length})</b><span className="muted" style={{ fontSize: 13, fontWeight: 500 }}>Data diperbarui langsung. Klik baris untuk melihat LKPD dan memberi nilai.</span></div>
+        {groups.length === 0 ? <p className="muted" style={{ fontWeight: 500 }}>Belum ada kelompok. Minta siswa membuka menu "Masuk sebagai siswa" lalu memasukkan kode <b>{cls.code}</b>.</p> : (
           <div className="lk-wrap"><table className="gtable"><thead><tr><th>Kelompok</th><th>Langkah</th><th>Progres</th><th style={{ textAlign: 'right' }}>XP</th><th style={{ textAlign: 'right' }}>Sidik jari</th><th style={{ textAlign: 'right' }}>Salah</th><th style={{ textAlign: 'right' }}>Nilai</th><th>Aktivitas</th></tr></thead>
             <tbody>{sorted.map((g) => (
               <tr key={g.id} className="click" onClick={() => nav(`${base}/${code}/${g.id}`)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && nav(`${base}/${code}/${g.id}`)}>
-                <td><b>{g.name}</b><div className="muted" style={{ fontSize: 12.5, fontWeight: 700 }}>{g.members || '–'}</div></td>
-                <td style={{ fontWeight: 700, fontSize: 13.5 }}>{currentLabel(g)}</td>
+                <td><b>{g.name}</b><div className="muted" style={{ fontSize: 12, fontWeight: 500 }}>{g.members || '–'}</div></td>
+                <td style={{ fontWeight: 500, fontSize: 14 }}>{currentLabel(g)}</td>
                 <td><div className="steps9" title={`${(g.done || []).length}/9 langkah`}>{NODES.map((n) => <i key={n.id} className={(g.done || []).includes(n.id) ? 'd' : g.current === n.id ? 'c' : ''} />)}</div></td>
                 <td className="num">{g.xp || 0}</td>
                 <td className="num" style={{ color: g.life === 0 ? 'var(--blood)' : undefined }}>{g.life ?? 4}</td>
                 <td className="num">{g.stats?.wrong || 0}</td>
                 <td className="num">{finalScore(g) ?? '–'}</td>
-                <td style={{ whiteSpace: 'nowrap', fontSize: 13, fontWeight: 700 }}><span className={'dot' + (isLive(g) ? ' live' : '')} />{ago(g.updatedAt)}</td>
+                <td style={{ whiteSpace: 'nowrap', fontSize: 13, fontWeight: 500 }}><span className={'dot' + (isLive(g) ? ' live' : '')} />{ago(g.updatedAt)}</td>
               </tr>))}</tbody></table></div>
         )}
       </div>
@@ -121,7 +121,7 @@ export default function ClassView({ base = '/guru', backLabel = 'Kelas saya' }) 
             <h3>Kelompok terbaik</h3>
             <div style={{ width: '100%', textAlign: 'left' }}><Leaderboard big rows={board.slice(0, 10)} /></div>
           </> : <>
-            <span className="label">Masuk ke Kasus 2 · menu "Saya siswa"</span>
+            <span className="label">Masuk ke Kasus 2 · menu "Masuk sebagai siswa"</span>
             <div style={{ font: '800 clamp(56px,12vw,110px)/1 var(--f-code)', letterSpacing: '.12em' }}>{cls.code}</div>
             <p>{cls.name} · Fase dibuka 1–{cls.maxPhase || 1}</p>
           </>}

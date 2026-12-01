@@ -17,8 +17,8 @@ export default function Recap3({ onUse, open = true }) {
   const a3 = g.lk.a3, a4 = g.lk.a4;
   return (
     <details className="card" open={open} style={{ gap: 10 }}>
-      <summary style={{ cursor: 'pointer', fontWeight: 900 }}>Rekap Fase 3 · bukti yang sudah kelompokmu kumpulkan</summary>
-      <p style={{ margin: 0, fontWeight: 700, fontSize: 14 }}>
+      <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Rekap Fase 3 · bukti yang sudah kelompokmu kumpulkan</summary>
+      <p style={{ margin: 0, fontWeight: 500, fontSize: 14 }}>
         Misi Akhir menggabungkan kueri dari Misi 2, 3, dan 4 di database asli, lalu ditutup dengan SELECT dari Misi 1 untuk memverifikasi hasilnya.
         {onUse && ' Ketuk "Pakai" untuk memuat kuerinya ke area kerja, lalu masukkan ke rangkaian sesuai urutan.'}
       </p>
@@ -32,7 +32,7 @@ export default function Recap3({ onUse, open = true }) {
               <td><code style={{ whiteSpace: 'pre-wrap' }}>{flat(rec.sql) || flat(MIS['m' + n].more)}</code></td>
               <td style={{ whiteSpace: 'nowrap' }}>{rec.aff !== undefined ? <span className="aff">{rec.aff} baris</span> : '–'}</td>
               <td>{t(rec.what)}</td>
-              <td style={{ fontWeight: 800 }}>{role}</td>
+              <td style={{ fontWeight: 500 }}>{role}</td>
               {onUse && <td><button className="btn ghost sm" type="button" onClick={() => onUse(MIS['m' + n].answer)}>Pakai</button></td>}
             </tr>
           );

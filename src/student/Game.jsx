@@ -15,16 +15,19 @@ function Hud({ onHome, onLeave, onGuide, onMateri }) {
   return (
     <header className="top">
       <button className="logo" type="button" onClick={onHome}><span className="l"><Lup mood="senang" /></span>Kasus<b>QL</b></button>
-      <span className="chip" style={{ '--c': 'var(--night)' }}>{cls?.name || 'Kelas'} · {g.name}</span>
+      <span className="hud-who" title={`${cls?.name || 'Kelas'} · ${g.name}`}>{cls?.name || 'Kelas'} · {g.name}</span>
       <div className="hud">
-        <span className="stat" title="XP"><svg><use href="#i-star" /></svg><span>{g.xp}</span></span>
-        <span className="stat" title="Lencana"><span style={{ width: 20, height: 20, borderRadius: 6, background: '#0F9E9E', display: 'grid', placeItems: 'center' }}><svg style={{ width: 14, height: 14 }}><use href="#i-badge" /></svg></span><span>{g.badges.length}</span></span>
-        <span className={'stat'} title="Sidik jari (nyawa)"><svg><use href="#i-print" /></svg><span>{g.life}</span></span>
+        <span className="stat" title="XP"><svg><use href="#i-star" /></svg><span>{g.xp} XP</span></span>
+        <span className="stat" title="Lencana"><svg className="ic-badge"><use href="#i-badge" /></svg><span>{g.badges.length}/6</span></span>
+        <span className="stat" title="Sidik jari (nyawa)"><svg><use href="#i-print" /></svg><span>{g.life}/4</span></span>
       </div>
-      <button className="btn ghost sm" type="button" onClick={onGuide}>Panduan</button>
-      <button className="btn ghost sm" type="button" onClick={onMateri}>Materi</button>
-      <button className="btn ghost sm" type="button" aria-pressed={sfxOn} title="Efek suara" onClick={() => update((d) => { d.sfx = !sfxOn; })}>{sfxOn ? 'Suara: on' : 'Suara: off'}</button>
-      <button className="btn ghost sm" type="button" onClick={onLeave}>Keluar</button>
+      <span className="hud-sep" aria-hidden="true" />
+      <div className="hud-actions">
+        <button className="btn ghost sm" type="button" onClick={onGuide}>Panduan</button>
+        <button className="btn ghost sm" type="button" onClick={onMateri}>Materi</button>
+        <button className="btn ghost sm" type="button" aria-pressed={sfxOn} title={sfxOn ? 'Matikan efek suara' : 'Nyalakan efek suara'} onClick={() => update((d) => { d.sfx = !sfxOn; })}>{sfxOn ? 'Suara aktif' : 'Suara mati'}</button>
+        <button className="btn ghost sm" type="button" onClick={onLeave}>Keluar</button>
+      </div>
     </header>
   );
 }
@@ -55,9 +58,9 @@ function Board({ open }) {
             <div className="row" style={{ marginTop: 10 }}><button className="btn lamp sm" type="button" onClick={() => open('lkpd')}>Buku kerja kelompok (LKPD)</button></div>
           </div>
           <div style={{ minWidth: 160, flex: 1, maxWidth: 240 }}>
-            <div className="row" style={{ justifyContent: 'space-between', fontWeight: 900, fontSize: 14 }}><span>Progres</span><span>{g.done.length}/9</span></div>
+            <div className="row" style={{ justifyContent: 'space-between', fontWeight: 600, fontSize: 14 }}><span>Progres</span><span>{g.done.length}/9</span></div>
             <div className="prog" style={{ background: 'rgba(255,255,255,.18)', marginTop: 6 }}><i style={{ '--c': 'var(--lamp)', width: `${(g.done.length / 9) * 100}%` }} /></div>
-            <div style={{ marginTop: 8, fontSize: 12.5, fontWeight: 800, color: '#DDE2FA' }}>Dibuka guru: Fase 1–{maxPhase}</div>
+            <div style={{ marginTop: 8, fontSize: 12, fontWeight: 500, color: '#DDE2FA' }}>Dibuka guru: Fase 1–{maxPhase}</div>
           </div>
         </div>
         <div className="path">
@@ -78,13 +81,13 @@ function Board({ open }) {
       <aside className="side-col">
         <div className="card">
           <h3>{g.name}</h3>
-          <span className="muted" style={{ fontWeight: 700, fontSize: 14 }}>{g.members || 'Anggota belum diisi'}</span>
+          <span className="muted" style={{ fontWeight: 500, fontSize: 14 }}>{g.members || 'Anggota belum diisi'}</span>
           <div className="bars" style={{ marginTop: 4 }}>
             {PHASES.map((p) => { const ns = NODES.filter((n) => n.phase === p.n); const d = ns.filter((n) => g.done.includes(n.id)).length;
               return <div className="bar-row" key={p.n} style={{ gridTemplateColumns: '110px 1fr 36px' }} title={`${d} dari ${ns.length} langkah selesai`}><span>Fase {p.n}</span><div className="track"><div className="fill" style={{ width: `${(d / ns.length) * 100}%`, '--c': p.n <= maxPhase ? 'var(--clue)' : 'var(--locked)' }} /></div><span className="v">{d}/{ns.length}</span></div>; })}
           </div>
         </div>
-        {g.grading?.note && <div className="card" style={{ borderColor: 'var(--clue)' }}><h3>Catatan guru</h3><p style={{ whiteSpace: 'pre-wrap', fontWeight: 700 }}>{g.grading.note}</p></div>}
+        {g.grading?.note && <div className="card" style={{ borderColor: 'var(--clue)' }}><h3>Catatan guru</h3><p style={{ whiteSpace: 'pre-wrap', fontWeight: 500 }}>{g.grading.note}</p></div>}
         <div className="card">
           <h3>Papan peringkat kelas</h3>
           <Leaderboard rows={cls?.board} me={g.uid || g.id} empty="Peringkat muncul saat dashboard guru dibuka." />

@@ -119,7 +119,7 @@ export function FormA5({ nav }) {
       </tbody></table></div>
       <div className="q"><b>a. Hasil kueri verifikasi terakhir (daftar produk kategori Elektronik):</b><textarea className="ta" readOnly rows={6} value={a5.verif} /></div>
       <div className="q"><b>b. Dua alasan yang akan kelompokmu sampaikan saat presentasi, mengapa urutan ini sudah tepat:</b>
-        <span className="muted" style={{ fontSize: 13, fontWeight: 700 }}>Ketuk kalimat pembuka kalau bingung, lalu lengkapi dengan bukti dari rekap Fase 3:</span>
+        <span className="muted" style={{ fontSize: 13, fontWeight: 500 }}>Ketuk kalimat pembuka kalau bingung, lalu lengkapi dengan bukti dari rekap Fase 3:</span>
         <div className="starter">{A5_STARTERS.map((x) => <button key={x} type="button" onClick={() => update((d) => { const t = d.lk.a5.b || ''; d.lk.a5.b = t + (t && !/\s$/.test(t) ? ' ' : '') + x; })}>{x}</button>)}</div>
         <TA rows={3} value={a5.b} miss={tried && !ok3(a5.b)} onChange={(v) => update((d) => { d.lk.a5.b = v; })} /></div>
       <div className="q"><b>Poin diperoleh & lencana</b>

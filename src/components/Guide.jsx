@@ -58,7 +58,7 @@ export function Glossary() {
   return (
     <div className="lk-wrap"><table className="lk"><tbody>
       <tr><th>Istilah</th><th>Arti</th></tr>
-      {GLOSSARY.map(([a, b]) => <tr key={a}><td style={{ fontWeight: 900, whiteSpace: 'nowrap' }}>{a}</td><td>{b}</td></tr>)}
+      {GLOSSARY.map(([a, b]) => <tr key={a}><td style={{ fontWeight: 600, whiteSpace: 'nowrap' }}>{a}</td><td>{b}</td></tr>)}
     </tbody></table></div>
   );
 }
@@ -81,7 +81,7 @@ export function MateriModal({ onClose }) {
 
 // Papan peringkat. rows: [{ id, name, xp, done, badges }]
 export function Leaderboard({ rows, me, big, empty = 'Belum ada kelompok.' }) {
-  if (!rows || !rows.length) return <span className="muted" style={{ fontWeight: 700, fontSize: 14 }}>{empty}</span>;
+  if (!rows || !rows.length) return <span className="muted" style={{ fontWeight: 500, fontSize: 14 }}>{empty}</span>;
   return (
     <ol className={'lb' + (big ? ' big' : '')}>
       {rows.map((r, i) => (

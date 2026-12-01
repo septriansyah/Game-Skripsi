@@ -14,7 +14,7 @@ const TABS = [
 function Siswa() {
   return (
     <>
-      <div className="fb"><Lup mood="senang" /><div><b>Halo, detektif data!</b> Kamu dan kelompokmu akan memperbaiki database Gerai Kopdes yang kacau. Baca langkah di bawah sebelum mulai. Panduan ini juga muncul otomatis saat kelompokmu pertama kali masuk, dan bisa dibuka lagi dari tombol <b>Panduan</b> di bagian atas layar.</div></div>
+      <div className="fb"><Lup mood="senang" /><div><b>Untuk kelompok siswa.</b> Kamu dan kelompokmu akan memperbaiki database Gerai Kopdes yang kacau. Baca langkah di bawah sebelum mulai. Panduan ini juga muncul otomatis saat kelompokmu pertama kali masuk, dan bisa dibuka lagi dari tombol <b>Panduan</b> di bagian atas layar.</div></div>
       <GuideSteps steps={GUIDE_STUDENT} />
       <div className="card">
         <h3>Arti tanda di layar</h3>
@@ -41,7 +41,7 @@ function Guru() {
         <h3>Contoh alur satu pertemuan (2 × 45 menit)</h3>
         <div className="lk-wrap"><table className="lk"><tbody>
           <tr><th>Tahap</th><th>Kegiatan guru</th></tr>
-          {TEACHER_FLOW.map(([a, b]) => <tr key={a}><td style={{ fontWeight: 900, whiteSpace: 'nowrap' }}>{a}</td><td>{b}</td></tr>)}
+          {TEACHER_FLOW.map(([a, b]) => <tr key={a}><td style={{ fontWeight: 600, whiteSpace: 'nowrap' }}>{a}</td><td>{b}</td></tr>)}
         </tbody></table></div>
       </div>
       <div className="card">
@@ -70,7 +70,7 @@ function Materi() {
     <>
       <div className="card">
         <h3>Tujuan pembelajaran</h3>
-        <p className="muted" style={{ fontWeight: 700 }}>Setelah menyelesaikan Kasus 2, peserta didik mampu:</p>
+        <p className="muted" style={{ fontWeight: 500 }}>Setelah menyelesaikan Kasus 2, peserta didik mampu:</p>
         <ol className="plain num">{OBJECTIVES.map((o) => <li key={o}>{o}</li>)}</ol>
       </div>
       <div className="card"><h3>Ringkasan materi DML</h3><MateriCards /></div>

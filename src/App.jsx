@@ -7,51 +7,61 @@ import Student from './student/Student';
 import Teacher from './teacher/Teacher';
 import Admin from './admin/Admin';
 import Info from './pages/Info';
+import Memo from './student/Memo';
 
 function Landing() {
   return (
     <div className="app">
-      <header className="top"><span className="logo"><span className="l"><Lup mood="senang" /></span>Kasus<b>QL</b></span><span className={'mode-pill' + (MODE === 'firebase' ? ' fb' : '')}>{MODE === 'firebase' ? 'Terhubung Firebase' : 'Mode demo'}</span></header>
-      <div className="landing">
+      <header className="top">
+        <span className="logo"><span className="l"><Lup mood="senang" /></span>Kasus<b>QL</b></span>
+        <nav className="nav-links" aria-label="Informasi">
+          <Link to="/panduan/siswa">Panduan</Link>
+          <Link to="/panduan/materi">Tujuan & materi</Link>
+        </nav>
+        <span className={'mode-pill' + (MODE === 'firebase' ? ' fb' : '')}>{MODE === 'firebase' ? 'Terhubung Firebase' : 'Mode demo'}</span>
+      </header>
+
+      <section className="hero">
         <div>
           <span className="label">Kasus 2 · Manipulasi data (DML)</span>
-          <h1>Harga kacau di <em>Gerai Kopdes</em>.</h1>
-          <p className="lede">Satu perintah UPDATE tanpa WHERE membuat semua harga jadi Rp9.000.000. Kelompok siswa menyelidiki dan memperbaikinya dengan INSERT, UPDATE, DELETE, dan SELECT, mengikuti lima fase LKPD. Guru memantau semuanya secara langsung.</p>
-          <div className="landing-links">
-            <Link className="btn lamp sm" to="/panduan/siswa">Panduan penggunaan</Link>
-            <Link className="btn ghost sm" to="/panduan/materi">Tujuan & materi</Link>
+          <h1>Harga <span className="mark">kacau</span> di Gerai Kopdes</h1>
+          <p className="lede">Satu perintah UPDATE tanpa WHERE membuat semua harga jadi Rp9.000.000. Kelompok siswa menyelidiki dan memperbaikinya dengan SELECT, INSERT, UPDATE, dan DELETE dalam lima fase LKPD, sementara guru memantau dari dashboard.</p>
+          <div className="hero-actions">
+            <Link className="btn" to="/main">Masuk sebagai siswa</Link>
+            <Link className="btn ghost" to="/guru">Dashboard guru</Link>
           </div>
-          {MODE === 'demo' && <div className="demo-note" style={{ marginTop: 16 }}>Mode demo aktif: data tersimpan di browser ini dan tersinkron antar-tab. Buka dashboard guru di satu tab dan game siswa di tab lain untuk mencoba.</div>}
+          {MODE === 'demo' && <p className="demo-line" style={{ marginTop: 16, paddingBottom: 0 }}>Mode demo: data tersimpan di browser ini dan tersinkron antar-tab. Buka dashboard guru dan game siswa di dua tab untuk mencoba.</p>}
         </div>
-        <div className="role-cards">
-          <Link className="role" to="/main"><span className="ic" style={{ '--c': 'var(--lamp)' }}><Lup size={48} /></span><span><b>Saya siswa</b><span>Masuk dengan kode kelas dan nama kelompok.</span></span></Link>
-          <Link className="role" to="/guru"><span className="ic" style={{ '--c': 'var(--night)' }}><svg width="40" height="40"><use href="#i-teacher" /></svg></span><span><b>Saya guru</b><span>Buat kelas, atur fase, pantau progres, beri nilai.</span></span></Link>
+        <div className="hero-desk" aria-label="Memo insiden dari Kopdes">
+          <span className="pin-dot" aria-hidden="true" />
+          <Memo />
         </div>
-      </div>
-      <div className="quick">
-        <div className="card">
-          <span className="label">Panduan singkat · siswa</span>
+      </section>
+
+      <section className="howto" aria-label="Panduan singkat">
+        <div>
+          <span className="label">Untuk siswa</span>
           <h3>Mulai dalam 4 langkah</h3>
           <ol>
-            <li>Pilih <b>Saya siswa</b>, masukkan kode kelas dari guru.</li>
-            <li>Isi nama kelompok dan anggota (1 perangkat = 1 kelompok).</li>
-            <li>Ikuti pin di papan penyelidikan dari Fase 1 sampai 5.</li>
-            <li>Susun kueri dari blok, jalankan, dan kumpulkan XP serta lencana.</li>
+            <li>Pilih Masuk sebagai siswa, lalu masukkan kode kelas dari guru</li>
+            <li>Isi nama kelompok dan anggota, satu perangkat untuk satu kelompok</li>
+            <li>Ikuti pin di papan penyelidikan dari Fase 1 sampai Fase 5</li>
+            <li>Susun kueri dari blok, jalankan, lalu kumpulkan XP dan lencana</li>
           </ol>
-          <Link className="muted" style={{ fontWeight: 800, fontSize: 14 }} to="/panduan/siswa">Panduan lengkap siswa →</Link>
+          <Link to="/panduan/siswa">Panduan lengkap siswa →</Link>
         </div>
-        <div className="card">
-          <span className="label">Panduan singkat · guru</span>
+        <div>
+          <span className="label">Untuk guru</span>
           <h3>Siapkan kelas dalam 4 langkah</h3>
           <ol>
-            <li>Pilih <b>Saya guru</b>, daftar atau masuk dengan email.</li>
-            <li>Buat kelas, lalu tampilkan kodenya di proyektor.</li>
-            <li>Buka fase satu per satu di <b>Kendali fase</b>.</li>
-            <li>Pantau progres, beri nilai, dan unduh rekap CSV.</li>
+            <li>Buka Dashboard guru, lalu daftar atau masuk dengan email</li>
+            <li>Buat kelas dan tampilkan kodenya di proyektor</li>
+            <li>Buka fase satu per satu di Kendali fase</li>
+            <li>Pantau progres, beri nilai, dan unduh rekap CSV</li>
           </ol>
-          <Link className="muted" style={{ fontWeight: 800, fontSize: 14 }} to="/panduan/guru">Panduan lengkap guru →</Link>
+          <Link to="/panduan/guru">Panduan lengkap guru →</Link>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

@@ -76,7 +76,7 @@ function Home() {
               const gs = byClass[c.code] || []; const avg = gs.length ? Math.round(gs.reduce((a, g) => a + pct(g), 0) / gs.length) : 0;
               return (
                 <tr key={c.code} className="click" tabIndex={0} onClick={() => nav('/admin/' + c.code)} onKeyDown={(e) => e.key === 'Enter' && nav('/admin/' + c.code)}>
-                  <td><code style={{ fontWeight: 800 }}>{c.code}</code></td><td><b>{c.name}</b></td><td>{c.teacherName || '–'}</td>
+                  <td><code style={{ fontWeight: 500 }}>{c.code}</code></td><td><b>{c.name}</b></td><td>{c.teacherName || '–'}</td>
                   <td>1–{c.maxPhase || 1}</td><td className="num">{gs.length}</td><td className="num">{avg}%</td><td>{date(c.createdAt)}</td>
                 </tr>);
             })}</tbody></table>
@@ -97,11 +97,11 @@ function Home() {
           <table className="gtable"><thead><tr><th>Kelompok</th><th>Kelas</th><th>Langkah</th><th style={{ textAlign: 'right' }}>Progres</th><th style={{ textAlign: 'right' }}>XP</th><th style={{ textAlign: 'right' }}>Salah</th><th style={{ textAlign: 'right' }}>Nilai</th><th>Aktivitas</th></tr></thead>
             <tbody>{gRows.length === 0 ? <tr><td colSpan={8} className="muted">Tidak ada kelompok.</td></tr> : gRows.map((g) => (
               <tr key={g.classCode + g.id} className="click" tabIndex={0} onClick={() => open(g)} onKeyDown={(e) => e.key === 'Enter' && open(g)}>
-                <td><b>{g.name}</b><div className="muted" style={{ fontSize: 12.5, fontWeight: 700 }}>{g.members || '–'}</div></td>
-                <td><code style={{ fontWeight: 800 }}>{g.classCode}</code><div className="muted" style={{ fontSize: 12.5, fontWeight: 700 }}>{classByCode[g.classCode]?.name || '–'}</div></td>
-                <td style={{ fontWeight: 700, fontSize: 13.5 }}>{currentLabel(g)}</td>
+                <td><b>{g.name}</b><div className="muted" style={{ fontSize: 12, fontWeight: 500 }}>{g.members || '–'}</div></td>
+                <td><code style={{ fontWeight: 500 }}>{g.classCode}</code><div className="muted" style={{ fontSize: 12, fontWeight: 500 }}>{classByCode[g.classCode]?.name || '–'}</div></td>
+                <td style={{ fontWeight: 500, fontSize: 14 }}>{currentLabel(g)}</td>
                 <td className="num">{pct(g)}%</td><td className="num">{g.xp || 0}</td><td className="num">{g.stats?.wrong || 0}</td><td className="num">{finalScore(g) ?? '–'}</td>
-                <td style={{ whiteSpace: 'nowrap', fontSize: 13, fontWeight: 700 }}><span className={'dot' + (isLive(g) ? ' live' : '')} />{ago(g.updatedAt)}</td>
+                <td style={{ whiteSpace: 'nowrap', fontSize: 13, fontWeight: 500 }}><span className={'dot' + (isLive(g) ? ' live' : '')} />{ago(g.updatedAt)}</td>
               </tr>))}</tbody></table>
         )}
       </div></div>
@@ -120,7 +120,7 @@ export default function Admin() {
         <Link className="logo" to="/admin" style={{ textDecoration: 'none' }}><span className="l"><Lup mood="senang" /></span>Kasus<b>QL</b></Link>
         <span className="chip" style={{ '--c': 'var(--blood)' }}>Admin</span>
         <span className={'mode-pill' + (MODE === 'firebase' ? ' fb' : '')}>{MODE === 'firebase' ? 'Firebase' : 'Mode demo'}</span>
-        <span style={{ fontWeight: 800 }}>{a.email}</span>
+        <span style={{ fontWeight: 500 }}>{a.email}</span>
         <button className="btn ghost sm" type="button" onClick={adminSignOut}>Keluar</button>
       </header>
       <Routes>

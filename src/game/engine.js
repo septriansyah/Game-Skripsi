@@ -28,7 +28,7 @@ export function check(st) {
   const heads = st.filter((b) => DEF[b.k].head);
   if (!heads.length) throw new SqlErr('Perintah utamanya mana?', 'Setiap kueri harus dimulai dengan SELECT, INSERT, UPDATE, atau DELETE.', -1);
   if (heads.length > 1) throw new SqlErr('Dua perintah dalam satu kueri', `Ada ${heads.map((h) => h.k).join(' dan ')} sekaligus. Satu kueri hanya boleh punya satu perintah utama, jadi pisahkan jadi dua kueri.`, st.indexOf(heads[1]), 'kaget');
-  if (!DEF[st[0].k].head) throw new SqlErr('Urutan berkas kacau!', `Perintah utama (${heads[0].k}) harus berada paling atas.`, 0, 'kaget');
+  if (!DEF[st[0].k].head) throw new SqlErr('Urutan blok keliru', `Perintah utama (${heads[0].k}) harus berada paling atas.`, 0, 'kaget');
   for (let i = 0; i < st.length; i++) {
     const b = st[i];
     for (const s of DEF[b.k].slots) {
@@ -43,7 +43,7 @@ export function check(st) {
   if (kind !== 'SELECT' && idx('FROM') >= 0) throw new SqlErr('FROM tidak diperlukan', `${kind} sudah menyebut nama tabelnya sendiri, jadi blok FROM tidak dipakai di sini.`, idx('FROM'));
   if (kind === 'INSERT' && (idx('WHERE') >= 0 || idx('AND') >= 0)) throw new SqlErr('INSERT tidak memakai WHERE', 'INSERT menambah baris baru, bukan memilih baris yang sudah ada. Hapus blok WHERE/AND.', Math.max(idx('WHERE'), idx('AND')));
   if (idx('AND') >= 0 && idx('WHERE') < 0) throw new SqlErr('AND tanpa WHERE', 'Blok AND menambah syarat ke WHERE, jadi tambahkan WHERE dulu.', idx('AND'));
-  if (idx('AND') >= 0 && idx('AND') < idx('WHERE')) throw new SqlErr('Urutan berkas kacau!', 'AND harus berada di bawah WHERE.', idx('AND'), 'kaget');
+  if (idx('AND') >= 0 && idx('AND') < idx('WHERE')) throw new SqlErr('Urutan blok keliru', 'AND harus berada di bawah WHERE.', idx('AND'), 'kaget');
   return kind;
 }
 

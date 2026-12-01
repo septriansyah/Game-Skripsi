@@ -74,7 +74,7 @@ export const MIS = {
     answer: [{ k: 'INSERT', v: { t: 'produk', v1: '9', v2: "'Pompa Air Listrik'", v3: "'Elektronik'", v4: '750000', v5: '5' } }],
     hints: ['Pakai satu blok INSERT, lalu isi kelima nilainya sesuai urutan kolom: id, nama, kategori, harga, stok.'], more: "INSERT INTO produk (id, nama, kategori, harga, stok)\nVALUES (9, 'Pompa Air Listrik', 'Elektronik', 750000, 5);",
     reveal: 'Satu baris baru masuk ke tabel produk (baris hijau). INSERT tidak memakai WHERE karena perintah ini menambah baris baru, bukan memilih baris yang sudah ada.' },
-  m3: { kind: 'UPDATE', predict: true, title: 'Misi 3 · Perbaiki harga laptop', text: 'Ubah harga Laptop Admin 14 inci (id 3) menjadi 9000000. Hanya produk itu yang boleh berubah!',
+  m3: { kind: 'UPDATE', predict: true, title: 'Misi 3 · Perbaiki harga laptop', text: 'Ubah harga Laptop Admin 14 inci (id 3) menjadi 9000000. Hanya produk itu yang boleh berubah.',
     answer: [{ k: 'UPDATE', v: { t: 'produk', c: 'harga', v: '9000000' } }, { k: 'WHERE', v: { c: 'id', op: '=', v: '3' } }],
     hints: ['Tambahkan blok WHERE di bawah UPDATE supaya hanya satu produk yang berubah.', 'Kondisinya: WHERE id = 3.'], more: 'UPDATE produk\nSET harga = 9000000\nWHERE id = 3;',
     reveal: 'Hanya 1 baris yang berubah karena WHERE id = 3 membatasi UPDATE pada satu produk. Inilah kueri yang seharusnya dijalankan Kang Dadan.' },
