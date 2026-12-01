@@ -1,6 +1,7 @@
 import React from 'react';
 import { lupMarkup } from '../components/Art';
 import { PEOPLE } from './cases';
+import papanUrl from './wall-papan.jpg';
 
 const INK = '#1D2540';
 const Sack = ({ x, y, w = 120, h = 80, c = '#EDE3C8', d = '#CDBF9C', band = '#C23B3F' }) => (
@@ -99,10 +100,13 @@ function KopdesScene() {
 }
 
 const LUP_MOOD = { c1: 'kaget', c2: 'bingung', c3: 'senang', c4: 'netral', done: 'menang' };
-export function Wallpaper({ className, mood = 'senang', lup = true }) {
+export const WALLS = { lapangan: 'Lapangan Kopdes (ilustrasi)', papan: 'Papan nama Kopdes (foto)' };
+// Pilihan "ikuti kasus": kasus 1 dan 3 memakai ilustrasi, kasus 2 dan 4 memakai foto.
+export const wallFor = (choice, caseN) => (WALLS[choice] ? choice : caseN % 2 ? 'lapangan' : 'papan');
+export function Wallpaper({ className, mood = 'senang', lup = true, kind = 'lapangan' }) {
   return (
     <div className={'wall ' + (className || '')} aria-hidden="true">
-      <KopdesScene />
+      {kind === 'papan' ? <img className="wall-img papan" src={papanUrl} alt="" /> : <KopdesScene />}
       {lup && <svg className="wall-lup" viewBox="0 0 120 120" dangerouslySetInnerHTML={{ __html: lupMarkup(LUP_MOOD[mood] || mood) }} />}
     </div>
   );
