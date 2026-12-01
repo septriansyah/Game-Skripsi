@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useGame } from '../student/GameContext';
 import { CASES, PEOPLE, MANUAL, INTRO_MSG, DONE_MSG, caseById, caseStats, scoreOf, totalScore } from './cases';
 import { BLOCKS, TOOLBOX, SqlErr, clone, exec, line, sqlOf, slotsOf, valueOptions, schemaOf, initialDb, judge, dbDone, keyCol, targetDb, tableOf } from './engine';
-import { Wallpaper, WALL_NAMES, Evidence, Portrait, DeskIcon } from './art';
+import { Wallpaper, Evidence, Portrait, DeskIcon } from './art';
 import { Lup } from '../components/Art';
 import { Modal, Galat, Confetti } from '../components/ui';
 import { Leaderboard } from '../components/Guide';
@@ -409,12 +409,6 @@ function AturApp({ g, update, onLeave }) {
     <div className="pad atur">
       <label className="set-row"><span>Efek suara</span><button className="switch" type="button" role="switch" aria-checked={g.sfx !== false} onClick={() => update((d) => { d.sfx = d.sfx === false; })} /></label>
       <label className="set-row"><span>Suara narasi (tombol Dengarkan)</span><button className="switch" type="button" role="switch" aria-checked={g.voice !== false} onClick={() => update((d) => { d.voice = d.voice === false; })} /></label>
-      <div><span className="label">Latar desktop</span>
-        <div className="walls">
-          <button type="button" className={!g.wall ? 'on' : ''} onClick={() => update((d) => { d.wall = null; })}><span className="auto">Ikuti kasus</span></button>
-          {Object.keys(WALL_NAMES).map((w) => <button key={w} type="button" className={g.wall === w ? 'on' : ''} onClick={() => update((d) => { d.wall = w; })} aria-label={WALL_NAMES[w]}><Wallpaper kind={w} /><small>{WALL_NAMES[w]}</small></button>)}
-        </div>
-      </div>
       <div className="row"><span className="muted">{g.name}{g.members ? ' · ' + g.members : ''}</span><span className="grow" /><button className="btn ghost sm" type="button" onClick={onLeave}>Keluar dari LupOS</button></div>
     </div>
   );
@@ -480,7 +474,7 @@ function DesktopInner({ onLeave }) {
 
   return (
     <div className="desk">
-      <Wallpaper kind={g.wall || cs.wall} className="desk-wall" />
+      <Wallpaper className="desk-wall" mood={Object.keys(g.solved || {}).length === 4 ? 'done' : cs.id} />
       <nav className="desk-icons" aria-label="Aplikasi">
         {[['pesan', 'Pesan', unread], ['data', 'Data Mentah'], ['manual', 'Manual'], ['bukti', 'Barang Bukti'], ['cari', 'Pencarian'], ['catatan', 'Catatan'], ['tangkap', 'Penangkapan', ready ? '!' : 0], ['peringkat', 'Peringkat'], ['atur', 'Pengaturan']].map(([id, label, badge]) => (
           <button key={id} type="button" className="dicon" onClick={() => openApp(id)}>

@@ -1,11 +1,9 @@
 import React from 'react';
 import { lupMarkup } from '../components/Art';
 import { PEOPLE } from './cases';
+import wallUrl from './wallpaper-kopdes.jpg';
 
 const INK = '#1D2540';
-const Lup = ({ x, y, s, mood = 'netral', flip }) => (
-  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} dangerouslySetInnerHTML={{ __html: lupMarkup(mood) }} />
-);
 const Sack = ({ x, y, w = 120, h = 80, c = '#EDE3C8', d = '#CDBF9C', band = '#C23B3F' }) => (
   <g transform={`translate(${x} ${y})`}>
     <path d={`M6 ${h * 0.25} Q0 ${h} 14 ${h} L${w - 14} ${h} Q${w} ${h} ${w - 6} ${h * 0.25} Q${w / 2} ${-h * 0.12} 6 ${h * 0.25}Z`} fill={c} stroke={d} strokeWidth="3" />
@@ -14,125 +12,16 @@ const Sack = ({ x, y, w = 120, h = 80, c = '#EDE3C8', d = '#CDBF9C', band = '#C2
   </g>
 );
 
-/* ======================= WALLPAPER (1600x900) ======================= */
-function Gudang() {
+/* ======================= WALLPAPER ======================= */
+// Satu latar untuk semua kasus: Koperasi Desa Merah Putih di padang rumput, Si Lup di pojok kanan bawah.
+const LUP_MOOD = { c1: 'kaget', c2: 'bingung', c3: 'senang', c4: 'netral', done: 'menang' };
+export function Wallpaper({ className, mood = 'senang', lup = true }) {
   return (
-    <>
-      <rect width="1600" height="900" fill="#2F3344" />
-      <rect y="640" width="1600" height="260" fill="#25262F" />
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect key={i} x={i * 210 - 20} y="0" width="18" height="640" fill="#272A38" />)}
-      <rect y="70" width="1600" height="26" fill="#3B3426" /><rect y="96" width="1600" height="6" fill="#2A2419" />
-      {/* jendela + bulan */}
-      <rect x="560" y="150" width="200" height="140" rx="6" fill="#1B2140" stroke="#4A4538" strokeWidth="10" />
-      <circle cx="700" cy="200" r="28" fill="#F3E9C6" /><circle cx="712" cy="192" r="26" fill="#1B2140" />
-      <path d="M660 150v140M560 220h200" stroke="#4A4538" strokeWidth="6" />
-      {/* pintu belakang (rolling door) setengah terbuka */}
-      <rect x="880" y="250" width="380" height="390" fill="#14161F" />
-      <path d="M880 250h380v220H880z" fill="#5C6373" />
-      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <rect key={i} x="880" y={258 + i * 21} width="380" height="3" fill="#475061" />)}
-      <rect x="868" y="236" width="404" height="20" fill="#3B3426" />
-      <path d="M880 470 L820 900 L1500 900 L1260 470Z" fill="#E9E2C6" opacity=".09" />
-      {/* lampu gantung */}
-      <path d="M380 102v90" stroke="#191B24" strokeWidth="3" /><path d="M350 192h60l-12 22h-36z" fill="#4A4F60" /><circle cx="380" cy="216" r="8" fill="#FFE7A0" />
-      <path d="M380 216 L240 640 L520 640Z" fill="#FFE7A0" opacity=".08" />
-      {/* tumpukan karung */}
-      <rect x="300" y="600" width="420" height="22" fill="#6B4A2B" /><rect x="300" y="622" width="420" height="10" fill="#4E351F" />
-      {[[310, 530], [430, 530], [550, 530], [370, 460], [490, 460]].map(([x, y], i) => <Sack key={i} x={x} y={y} w={120} h={76} />)}
-      <rect x="1320" y="580" width="220" height="20" fill="#6B4A2B" />
-      {[[1330, 510], [1430, 510]].map(([x, y], i) => <Sack key={i} x={x} y={y} w={100} h={72} />)}
-      {/* troli */}
-      <g transform="translate(980 560)"><rect width="150" height="26" rx="4" fill="#7A8090" /><path d="M150 0 L190 -70" stroke="#7A8090" strokeWidth="8" strokeLinecap="round" /><circle cx="22" cy="40" r="14" fill="#191B24" /><circle cx="128" cy="40" r="14" fill="#191B24" /></g>
-      <Lup x={1190} y={520} s={3.4} mood="kaget" />
-    </>
+    <div className={'wall ' + (className || '')} aria-hidden="true">
+      <img className="wall-img" src={wallUrl} alt="" />
+      {lup && <svg className="wall-lup" viewBox="0 0 120 120" dangerouslySetInnerHTML={{ __html: lupMarkup(LUP_MOOD[mood] || mood) }} />}
+    </div>
   );
-}
-function Toko() {
-  const shelf = (y) => (
-    <g key={y}>
-      <rect x="420" y={y} width="760" height="14" fill="#8A5A34" />
-      {Array.from({ length: 12 }, (_, i) => {
-        const x = 440 + i * 62; const t = i % 4;
-        return t === 0 ? <rect key={i} x={x} y={y - 70} width="44" height="70" rx="6" fill="#E8B623" stroke="#B88A12" strokeWidth="3" />
-          : t === 1 ? <g key={i}><rect x={x + 10} y={y - 84} width="24" height="84" rx="8" fill="#F2C95C" opacity=".9" /><rect x={x + 14} y={y - 96} width="16" height="14" fill="#C23B3F" /></g>
-            : t === 2 ? <rect key={i} x={x} y={y - 56} width="48" height="56" rx="4" fill="#5B8C5A" stroke="#3F6B3E" strokeWidth="3" />
-              : <rect key={i} x={x} y={y - 64} width="46" height="64" rx="4" fill="#E9E1CF" stroke="#C9BFA8" strokeWidth="3" />;
-      })}
-    </g>
-  );
-  return (
-    <>
-      <rect width="1600" height="900" fill="#F1E4C8" />
-      <rect y="0" width="1600" height="120" fill="#E5D3AE" />
-      <rect x="560" y="26" width="480" height="70" rx="10" fill="#2F6B4A" /><text x="800" y="73" textAnchor="middle" fill="#F7EFD9" fontFamily="Lilita One, sans-serif" fontSize="40">KOPDES SUKAMAJU</text>
-      <rect x="1240" y="170" width="260" height="300" rx="8" fill="#BFE3F2" stroke="#8A5A34" strokeWidth="14" />
-      <circle cx="1440" cy="230" r="34" fill="#FFD66B" /><path d="M1240 400 Q1330 350 1500 390 V470 H1240Z" fill="#8FC27A" />
-      {shelf(300)}{shelf(450)}
-      {/* meja kasir */}
-      <rect y="620" width="1600" height="280" fill="#C99A62" />
-      <rect x="300" y="560" width="900" height="70" fill="#A7774A" /><rect x="300" y="630" width="900" height="270" fill="#8A5A34" />
-      <rect x="320" y="650" width="860" height="10" fill="#6E4527" />
-      {/* mesin kasir */}
-      <g transform="translate(820 440)"><path d="M0 120 L20 20 H200 L220 120Z" fill="#3E4558" /><rect x="40" y="0" width="140" height="44" rx="6" fill="#1B2034" /><rect x="56" y="10" width="108" height="24" rx="3" fill="#7BD88F" opacity=".85" />
-        {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => <rect key={r + '-' + c} x={44 + c * 34} y={58 + r * 18} width="26" height="12" rx="3" fill="#D9DDE8" />))}</g>
-      {/* toples permen */}
-      {[400, 480, 560].map((x, i) => <g key={x}><rect x={x} y="500" width="60" height="64" rx="12" fill="#DFF1F7" opacity=".75" stroke="#9CC7D6" strokeWidth="3" /><rect x={x + 6} y="530" width="48" height="30" rx="8" fill={['#E07A9B', '#E8B623', '#5B8C5A'][i]} opacity=".8" /><rect x={x + 8} y="490" width="44" height="12" rx="4" fill="#C23B3F" /></g>)}
-      <Lup x={1180} y={540} s={3.3} mood="bingung" />
-    </>
-  );
-}
-function Jemur() {
-  return (
-    <>
-      <rect width="1600" height="900" fill="#BFE3F2" />
-      <circle cx="1380" cy="140" r="70" fill="#FFE08A" />
-      <path d="M0 420 Q300 300 620 400 T1260 380 T1600 400 V560 H0Z" fill="#8FB7A0" />
-      <path d="M0 470 Q400 400 820 470 T1600 450 V600 H0Z" fill="#79A86B" />
-      {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M0 ${520 + i * 14} Q800 ${500 + i * 14} 1600 ${520 + i * 14}`} stroke="#6A9A5C" strokeWidth="3" fill="none" opacity=".7" />)}
-      <rect y="600" width="1600" height="300" fill="#D8C9A8" />
-      {/* terpal + gabah */}
-      <path d="M300 640 L1100 640 L1180 860 L220 860Z" fill="#2E6FB0" />
-      <path d="M340 660 L1070 660 L1140 840 L260 840Z" fill="#E7B84A" />
-      {Array.from({ length: 70 }, (_, i) => <circle key={i} cx={300 + ((i * 97) % 820)} cy={680 + ((i * 53) % 150)} r="3" fill="#C9962E" />)}
-      {/* timbangan */}
-      <g transform="translate(1150 560)"><rect x="0" y="150" width="240" height="40" rx="6" fill="#6E7584" /><rect x="10" y="140" width="220" height="14" rx="4" fill="#9AA1B0" />
-        <rect x="200" y="0" width="14" height="150" fill="#4A5060" /><rect x="160" y="-10" width="110" height="64" rx="8" fill="#2D3242" /><rect x="172" y="2" width="86" height="34" rx="4" fill="#9ED8A6" />
-        <Sack x={30} y={68} w={110} h={76} c="#E9DFC4" band="#2E6FB0" /></g>
-      {/* caping di tiang */}
-      <path d="M180 380 V640" stroke="#7A5A35" strokeWidth="10" /><path d="M110 400 L180 350 L250 400Z" fill="#E2C27A" stroke="#B8963E" strokeWidth="4" />
-      <Lup x={1260} y={520} s={3} mood="senang" />
-    </>
-  );
-}
-function Kantor() {
-  const paper = (x, y, r, w = 90, h = 110) => <g key={x + '-' + y} transform={`translate(${x} ${y}) rotate(${r})`}><rect width={w} height={h} fill="#FBF6E8" />{[18, 32, 46, 60, 74].map((ly) => <rect key={ly} x="12" y={ly} width={w - 24} height="5" fill="#D9CFB7" />)}<circle cx={w / 2} cy="6" r="6" fill="#C23B3F" /></g>;
-  return (
-    <>
-      <rect width="1600" height="900" fill="#E9DFC9" />
-      <rect y="660" width="1600" height="240" fill="#B9946A" />
-      {Array.from({ length: 8 }, (_, i) => <rect key={i} x={i * 210} y="660" width="4" height="240" fill="#A47F57" />)}
-      {/* papan gabus dengan benang merah */}
-      <rect x="380" y="120" width="560" height="380" rx="10" fill="#C99A62" stroke="#8A5A34" strokeWidth="14" />
-      {paper(420, 160, -4)}{paper(560, 150, 3)}{paper(700, 170, -2)}{paper(470, 320, 2, 110, 90)}{paper(660, 330, -3, 120, 100)}{paper(820, 300, 4, 80, 120)}
-      <path d="M465 166 L605 156 L745 176 L525 326 L720 336 L860 306" stroke="#C23B3F" strokeWidth="3" fill="none" />
-      {/* jendela desa */}
-      <rect x="1040" y="140" width="300" height="230" rx="6" fill="#BFE3F2" stroke="#8A5A34" strokeWidth="12" />
-      <path d="M1046 300 Q1120 250 1200 290 T1334 280 V364 H1046Z" fill="#8FC27A" /><path d="M1100 310 l26 -24 l26 24 v26 h-52z" fill="#E8DCC0" /><path d="M1096 312 l30 -28 l30 28" fill="#C23B3F" />
-      <path d="M1190 140v230M1040 255h300" stroke="#8A5A34" strokeWidth="6" />
-      {/* lemari arsip */}
-      <rect x="140" y="380" width="170" height="290" rx="6" fill="#6E7584" />{[0, 1, 2].map((i) => <g key={i}><rect x="156" y={396 + i * 90} width="138" height="78" rx="4" fill="#858C9B" /><rect x="205" y={424 + i * 90} width="40" height="10" rx="5" fill="#C9CED8" /></g>)}
-      {/* meja + komputer */}
-      <rect x="520" y="600" width="620" height="30" fill="#7A5434" /><rect x="540" y="630" width="24" height="200" fill="#5E3F25" /><rect x="1096" y="630" width="24" height="200" fill="#5E3F25" />
-      <g transform="translate(760 440)"><rect width="190" height="150" rx="12" fill="#D9D2BF" /><rect x="16" y="14" width="158" height="110" rx="6" fill="#26325A" /><rect x="30" y="30" width="80" height="8" fill="#7BD88F" /><rect x="30" y="46" width="110" height="8" fill="#7BD88F" opacity=".6" /><rect x="70" y="150" width="50" height="14" fill="#BFB7A2" /></g>
-      <circle cx="1420" cy="120" r="48" fill="#FBF6E8" stroke="#8A5A34" strokeWidth="8" /><path d="M1420 120 V88 M1420 120 L1444 132" stroke={INK} strokeWidth="5" strokeLinecap="round" />
-      <Lup x={1230} y={540} s={3.2} mood="netral" />
-    </>
-  );
-}
-const WALLS = { gudang: Gudang, toko: Toko, jemur: Jemur, kantor: Kantor };
-export const WALL_NAMES = { gudang: 'Gudang beras', toko: 'Toko Kopdes', jemur: 'Lantai jemur gabah', kantor: 'Kantor administrasi' };
-export function Wallpaper({ kind = 'gudang', className }) {
-  const W = WALLS[kind] || Gudang;
-  return <svg className={className} viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><W /></svg>;
 }
 
 /* ======================= BARANG BUKTI (640x420) ======================= */

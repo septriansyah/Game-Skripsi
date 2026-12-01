@@ -35,7 +35,7 @@ function Landing() {
         </div>
         <div className="pv-monitor" aria-label="Tampilan desktop LupOS">
           <div className="pv-screen">
-            <Wallpaper kind="gudang" className="desk-wall" />
+            <Wallpaper className="desk-wall" mood="senang" />
             <div className="pv-icons">{[['pesan', 'Pesan'], ['manual', 'Manual'], ['bukti', 'Barang Bukti'], ['cari', 'Pencarian'], ['tangkap', 'Penangkapan']].map(([k, l]) => <span key={k}><DeskIcon name={k} size={34} /><small>{l}</small></span>)}</div>
             <div className="pv-win"><div className="oswin-bar"><DeskIcon name="bukti" size={14} /><span>Barang Bukti · kasus 1</span></div><Evidence art="cctv" /></div>
           </div>
