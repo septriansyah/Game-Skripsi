@@ -15,6 +15,7 @@ const TABS = [
 
 const ICONS = [
   ['pesan', 'Pesan', 'Surat kasus dari Bu Ratna dan laporan dari Pak Bhabin. Ada tombol Dengarkan untuk suara narasi.'],
+  ['data', 'Data Mentah', 'Isi lengkap tabel kasus. Terbuka otomatis di awal setiap kasus supaya dibaca dulu.'],
   ['manual', 'Manual', 'Buku saku DML: SELECT, INSERT, UPDATE, DELETE. Bab terbuka sesuai kasus.'],
   ['bukti', 'Barang Bukti', 'Tiga gambar petunjuk untuk kasus yang sedang dibuka.'],
   ['cari', 'Pencarian', 'Tempat menyusun dan menjalankan kueri dari blok.'],

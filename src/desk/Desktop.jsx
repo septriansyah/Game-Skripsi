@@ -87,6 +87,7 @@ function PesanApp({ g, update, sp, openApp, setCid }) {
         <div className="row" style={{ marginTop: 8 }}>
           <ListenBtn id={m.id} text={m.subject + '. ' + m.body.join(' ')} sp={sp} />
           {m.cid && m.id.startsWith('msg-') && <>
+            <button type="button" className="btn ghost sm" onClick={() => { setCid(m.cid); openApp('data'); }}>Data mentah</button>
             <button type="button" className="btn ghost sm" onClick={() => { setCid(m.cid); openApp('bukti'); }}>Barang bukti</button>
             <button type="button" className="btn sm" onClick={() => { setCid(m.cid); openApp('cari'); }}>Buka Pencarian</button>
           </>}
@@ -165,6 +166,34 @@ function DataTable({ cols, rows, keyName, marks = {} }) {
 const hl = (s) => s.split(/(\bSELECT\b|\bFROM\b|\bWHERE\b|\bAND\b|\bINSERT INTO\b|\bVALUES\b|\bUPDATE\b|\bSET\b|\bDELETE FROM\b|'[^']*'|___)/g)
   .map((p, i) => (/^(SELECT|FROM|WHERE|AND|INSERT INTO|VALUES|UPDATE|SET|DELETE FROM)$/.test(p) ? <span key={i} className="k">{p}</span> : p.startsWith("'") ? <span key={i} className="s">{p}</span> : p === '___' ? <span key={i} className="e">{p}</span> : p));
 
+/* ---------- Data mentah ---------- */
+function DataApp({ g, cs }) {
+  const tables = Object.keys(cs.tables);
+  const [t, setT] = useState(tables[0]);
+  const [view, setView] = useState('awal');
+  const tbl = cs.tables[t]; const key = keyCol(tbl).n;
+  const rows = view === 'awal' ? tbl.rows : dbOf(g, cs)[t];
+  const changed = cs.kind !== 'SELECT';
+  return (
+    <div className="pad datamentah">
+      <div>
+        <span className="label">Kasus {cs.n} · {cs.place}</span>
+        <p>Ini isi database kasus sebelum diselidiki. Baca dulu setiap tabel: kolom apa saja yang ada, nilai apa yang mencurigakan, dan baris mana yang cocok dengan barang bukti. Setelah itu susun kuerinya di Pencarian.</p>
+      </div>
+      <div className="row">
+        {tables.length > 1 && <div className="tabs2" role="tablist" style={{ margin: 0 }}>{tables.map((x) => <button key={x} type="button" role="tab" aria-selected={t === x} onClick={() => setT(x)}>{x}</button>)}</div>}
+        {changed && <div className="tabs2" role="tablist" aria-label="Versi data" style={{ margin: 0 }}>
+          <button type="button" role="tab" aria-selected={view === 'awal'} onClick={() => setView('awal')}>Data awal kasus</button>
+          <button type="button" role="tab" aria-selected={view === 'kini'} onClick={() => setView('kini')}>Data sekarang</button>
+        </div>}
+        <span className="grow" /><span className="muted small">{t} · {rows.length} baris · {tbl.cols.length} kolom</span>
+      </div>
+      <div className="datamentah-tbl"><DataTable cols={tbl.cols} rows={rows} keyName={key} /></div>
+      <p className="muted small">Kolom bertanda kunci ({key}) tidak boleh kembar. {changed ? 'Data awal tidak ikut berubah saat kalian menjalankan kueri. Pilih "Data sekarang" untuk melihat hasil perubahan kalian.' : 'Di kasus ini data hanya dibaca, tidak diubah.'}</p>
+    </div>
+  );
+}
+
 /* ---------- Pencarian (blok kueri) ---------- */
 function CariApp({ g, cs, update, log, sound, toast, openApp }) {
   const schema = useMemo(() => schemaOf(cs), [cs]);
@@ -234,6 +263,7 @@ function CariApp({ g, cs, update, log, sound, toast, openApp }) {
         {Object.entries(schema).map(([t, x]) => (
           <div key={t} className="schema"><b>{t}</b><ul>{x.cols.map((c) => <li key={c.n}><span>{c.n}{c.key ? ' · kunci' : ''}</span><small>{c.t === 'num' ? 'angka' : 'teks'}</small></li>)}</ul></div>
         ))}
+        <button type="button" className="btn ghost sm" onClick={() => openApp('data')}>Lihat data mentah</button>
         {cs.panel === 'rekap' && <Rekap db={db} />}
         {prog && <div className="prog-note"><b>{prog.done}/{prog.of}</b> {prog.label}</div>}
         {ready && !solved && <button type="button" className="btn sm" onClick={() => openApp('tangkap')}>Buka Penangkapan</button>}
@@ -392,7 +422,7 @@ function AturApp({ g, update, onLeave }) {
 
 /* ---------- Desktop ---------- */
 const APPS = [
-  ['pesan', 'Pesan', [760, 520]], ['manual', 'Manual', [860, 580]], ['bukti', 'Barang Bukti', [900, 520]], ['cari', 'Pencarian', [1160, 700]],
+  ['pesan', 'Pesan', [760, 520]], ['data', 'Data Mentah', [900, 640]], ['manual', 'Manual', [860, 580]], ['bukti', 'Barang Bukti', [900, 520]], ['cari', 'Pencarian', [1160, 700]],
   ['catatan', 'Catatan', [520, 480]], ['tangkap', 'Penangkapan', [780, 560]], ['peringkat', 'Peringkat', [480, 460]], ['atur', 'Pengaturan', [560, 520]],
 ];
 function DesktopInner({ onLeave }) {
@@ -407,6 +437,13 @@ function DesktopInner({ onLeave }) {
   const sp = useSpeech(g.voice !== false);
   useEffect(() => { const t = setInterval(() => setClock(new Date()), 30000); return () => clearInterval(t); }, []);
   useEffect(() => { if (!g.seenIntro) { openApp('pesan'); update((d) => { d.seenIntro = true; }, true); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Di awal setiap kasus, Data Mentah terbuka otomatis (di bawah jendela Pesan) supaya tabelnya dibaca dulu.
+  useEffect(() => {
+    if ((g.seenData || []).includes(cid) || g.solved?.[cid]) return;
+    openApp('data');
+    setWins((w) => (w.pesan ? { ...w, pesan: { ...w.pesan, z: ++zTop.current } } : w));
+    update((d) => { d.seenData = [...(d.seenData || []), cid]; }, true);
+  }, [cid]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function openApp(id) {
     sound('pop');
@@ -430,6 +467,7 @@ function DesktopInner({ onLeave }) {
   const body = (id) => {
     const p = { g, cs, cls, update, log: G.log, sound, toast: G.toast, openApp, setCid, sp, onLeave: () => setConfirmOut(true) };
     if (id === 'pesan') return <PesanApp {...p} />;
+    if (id === 'data') return <DataApp key={cid} {...p} />;
     if (id === 'manual') return <ManualApp {...p} />;
     if (id === 'bukti') return <BuktiApp key={cid} {...p} />;
     if (id === 'cari') return <CariApp key={cid} {...p} />;
@@ -444,7 +482,7 @@ function DesktopInner({ onLeave }) {
     <div className="desk">
       <Wallpaper kind={g.wall || cs.wall} className="desk-wall" />
       <nav className="desk-icons" aria-label="Aplikasi">
-        {[['pesan', 'Pesan', unread], ['manual', 'Manual'], ['bukti', 'Barang Bukti'], ['cari', 'Pencarian'], ['catatan', 'Catatan'], ['tangkap', 'Penangkapan', ready ? '!' : 0], ['peringkat', 'Peringkat'], ['atur', 'Pengaturan']].map(([id, label, badge]) => (
+        {[['pesan', 'Pesan', unread], ['data', 'Data Mentah'], ['manual', 'Manual'], ['bukti', 'Barang Bukti'], ['cari', 'Pencarian'], ['catatan', 'Catatan'], ['tangkap', 'Penangkapan', ready ? '!' : 0], ['peringkat', 'Peringkat'], ['atur', 'Pengaturan']].map(([id, label, badge]) => (
           <button key={id} type="button" className="dicon" onClick={() => openApp(id)}>
             <span className="dicon-img"><DeskIcon name={id} />{badge ? <i className="dbadge">{badge}</i> : null}</span><span className="dicon-label">{label}</span>
           </button>
@@ -453,7 +491,7 @@ function DesktopInner({ onLeave }) {
       </nav>
 
       {APPS.filter(([id]) => wins[id]).map(([id, title, size]) => (
-        <Win key={id} id={id} title={['bukti', 'cari', 'catatan', 'tangkap'].includes(id) ? `${title} · kasus ${cs.n}` : title} icon={id} z={wins[id].z} pos={wins[id].pos} size={size} onClose={close} onFocus={focus} onMove={moveWin}>{body(id)}</Win>
+        <Win key={id} id={id} title={['data', 'bukti', 'cari', 'catatan', 'tangkap'].includes(id) ? `${title} · kasus ${cs.n}` : title} icon={id} z={wins[id].z} pos={wins[id].pos} size={size} onClose={close} onFocus={focus} onMove={moveWin}>{body(id)}</Win>
       ))}
 
       <footer className="taskbar">

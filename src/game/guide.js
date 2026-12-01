@@ -3,8 +3,9 @@
 /* ---------------- PANDUAN SISWA ---------------- */
 export const GUIDE_STUDENT = [
   { t: 'Masuk ke kelas', d: 'Pilih "Masuk sebagai siswa". Isi kode kelas 6 huruf dari guru, nama kelompok, dan nama anggota. Satu perangkat dipakai satu kelompok.' },
-  { t: 'Kenali desktop LupOS', d: 'Setelah masuk, kalian melihat komputer Tim Data Kopdes. Ketuk ikon untuk membuka aplikasi: Pesan, Manual, Barang Bukti, Pencarian, Catatan, Penangkapan, Peringkat, dan Pengaturan.' },
+  { t: 'Kenali desktop LupOS', d: 'Setelah masuk, kalian melihat komputer Tim Data Kopdes. Ketuk ikon untuk membuka aplikasi: Pesan, Data Mentah, Manual, Barang Bukti, Pencarian, Catatan, Penangkapan, Peringkat, dan Pengaturan.' },
   { t: 'Baca surat kasus', d: 'Buka Pesan. Bu Ratna mengirim satu surat untuk setiap kasus. Tekan "Dengarkan" kalau ingin suratnya dibacakan.' },
+  { t: 'Baca data mentah', d: 'Di awal setiap kasus, jendela Data Mentah terbuka dan menampilkan isi lengkap tabel kasus. Baca dulu kolom dan barisnya sebelum menyusun kueri.' },
   { t: 'Pelajari babnya di Manual', d: 'Manual berisi empat bab: SELECT, INSERT, UPDATE, DELETE. Bab terbuka sesuai kasus yang sedang dikerjakan.' },
   { t: 'Periksa barang bukti', d: 'Setiap kasus punya tiga gambar bukti, misalnya rekaman CCTV, nota, atau foto timbangan. Angka dan tulisan di gambar itulah yang dipakai di kueri.' },
   { t: 'Susun kueri dari blok', d: 'Di Pencarian, ketuk blok untuk menambahkannya, pilih isi setiap slot, lalu tekan "Jalankan kueri". Kalau perubahan data tidak sesuai bukti, Si Lup memulihkan database dan skor kasus berkurang.' },
