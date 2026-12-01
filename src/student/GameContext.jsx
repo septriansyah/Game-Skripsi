@@ -1,12 +1,14 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { watchGroup, watchClass, patchGroup, logEvent } from '../lib/db';
-import { freshGroup, NODES } from '../game/data';
-import { clone } from '../game/engine';
+import { freshGroup } from '../desk/cases';
+import { clone } from '../desk/engine';
 import { sfx, useToast } from '../components/ui';
-import { BADGES } from '../game/data';
 
 const Ctx = createContext(null);
 export const useGame = () => useContext(Ctx);
+
+// Data lama (versi papan Kasus 2) tidak dipakai lagi: kelompok mulai dari awal di versi desktop.
+const merge = (remote) => (remote && remote.v === 3 ? { ...freshGroup(), ...remote } : { ...freshGroup(), ...(remote ? { uid: remote.uid, name: remote.name, members: remote.members, classCode: remote.classCode, resetAt: remote.resetAt } : {}) });
 
 export function GameProvider({ code, gid, children }) {
   const [g, setG] = useState(null);
@@ -19,13 +21,7 @@ export function GameProvider({ code, gid, children }) {
   useEffect(() => watchGroup(code, gid, (remote) => {
     if (!remote) { setG(null); gRef.current = null; return; }
     const cur = gRef.current;
-    // muat pertama, atau guru mereset kelompok, atau hanya nilai guru berubah
-    if (!cur || (remote.resetAt || 0) > (cur.resetAt || 0)) {
-      const base = { ...freshGroup(), ...remote, lk: { ...freshGroup().lk, ...(remote.lk || {}) }, stats: { ...freshGroup().stats, ...(remote.stats || {}) } };
-      gRef.current = base; setG(base);
-    } else if (JSON.stringify(remote.grading) !== JSON.stringify(cur.grading)) {
-      const next = { ...cur, grading: remote.grading }; gRef.current = next; setG(next);
-    }
+    if (!cur || (remote.resetAt || 0) > (cur.resetAt || 0)) { const base = merge(remote); gRef.current = base; setG(base); }
   }), [code, gid]);
 
   const flush = useCallback(() => {
@@ -44,23 +40,6 @@ export function GameProvider({ code, gid, children }) {
 
   const log = useCallback((ev) => { logEvent(code, gid, ev).catch(() => {}); }, [code, gid]);
   const sound = useCallback((t) => sfx(t, gRef.current?.sfx !== false), []);
-
-  const api = useMemo(() => ({
-    code, gid, g, cls, update, log, toast, sound, flush,
-    maxPhase: cls?.maxPhase || 1,
-    showKey: !!cls?.showKey,
-    addXP(n) { update((d) => { d.xp += n; }); },
-    award(id) {
-      if (gRef.current.badges.includes(id)) return;
-      update((d) => { d.badges.push(id); }, true);
-      const b = BADGES.find((x) => x.id === id); setTimeout(() => toast('Lencana baru: ' + b.name, 'i-star'), 400);
-    },
-    loseLife() { update((d) => { d.life = Math.max(0, d.life - 1); d.stats.wrong++; }, true); },
-    complete(id, xp = 0) {
-      update((d) => { if (!d.done.includes(id)) { d.done.push(id); d.xp += xp; } const nx = NODES.find((n) => !d.done.includes(n.id)); d.current = nx ? nx.id : 'selesai'; }, true);
-      log({ type: 'complete', node: id });
-    },
-  }), [code, gid, g, cls, update, log, toast, sound, flush]);
-
+  const api = useMemo(() => ({ code, gid, g, cls, update, log, toast, sound, flush }), [code, gid, g, cls, update, log, toast, sound, flush]);
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }

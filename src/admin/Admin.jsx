@@ -4,7 +4,7 @@ import { onAdmin, adminSignIn, adminSignOut, watchAllClasses, watchAllTeachers, 
 import { Lup } from '../components/Art';
 import ClassView from '../teacher/ClassView';
 import GroupDetail from '../teacher/GroupDetail';
-import { pct, isLive, ago, currentLabel, finalScore } from '../teacher/stats';
+import { pct, isLive, ago, currentLabel, finalScore, solvedCount, totalOf, mistakesOf } from '../teacher/stats';
 
 // Halaman admin tidak ditautkan dari mana pun. Buka langsung lewat alamat .../#/admin
 const MSG = { 'auth/invalid-credential': 'Email atau kata sandi salah.', 'auth/invalid-email': 'Format email tidak valid.', 'auth/too-many-requests': 'Terlalu banyak percobaan. Coba lagi nanti.' };
@@ -59,7 +59,7 @@ function Home() {
         <div className="kpi"><span>Guru</span><b>{teachers.length}</b><small>akun terdaftar</small></div>
         <div className="kpi"><span>Kelas</span><b>{classes.length}</b><small>kode kelas</small></div>
         <div className="kpi"><span>Kelompok siswa</span><b>{groups.length}</b><small>{groups.filter(isLive).length} aktif sekarang</small></div>
-        <div className="kpi"><span>Selesai sampai refleksi</span><b>{groups.filter((g) => (g.done || []).includes('f6')).length}</b><small>kelompok</small></div>
+        <div className="kpi"><span>Selesai 4 kasus</span><b>{groups.filter((g) => solvedCount(g) === 4).length}</b><small>kelompok</small></div>
       </div>
 
       <div className="row" style={{ justifyContent: 'space-between', marginBottom: 12 }}>
@@ -71,13 +71,13 @@ function Home() {
 
       <div className="card"><div className="lk-wrap">
         {tab === 'kelas' && (
-          <table className="gtable"><thead><tr><th>Kode</th><th>Kelas</th><th>Guru</th><th>Fase dibuka</th><th style={{ textAlign: 'right' }}>Kelompok</th><th style={{ textAlign: 'right' }}>Rata-rata progres</th><th>Dibuat</th></tr></thead>
+          <table className="gtable"><thead><tr><th>Kode</th><th>Kelas</th><th>Guru</th><th>Kasus</th><th style={{ textAlign: 'right' }}>Kelompok</th><th style={{ textAlign: 'right' }}>Rata-rata progres</th><th>Dibuat</th></tr></thead>
             <tbody>{cRows.length === 0 ? <tr><td colSpan={7} className="muted">Tidak ada kelas.</td></tr> : cRows.map((c) => {
               const gs = byClass[c.code] || []; const avg = gs.length ? Math.round(gs.reduce((a, g) => a + pct(g), 0) / gs.length) : 0;
               return (
                 <tr key={c.code} className="click" tabIndex={0} onClick={() => nav('/admin/' + c.code)} onKeyDown={(e) => e.key === 'Enter' && nav('/admin/' + c.code)}>
                   <td><code style={{ fontWeight: 500 }}>{c.code}</code></td><td><b>{c.name}</b></td><td>{c.teacherName || '–'}</td>
-                  <td>1–{c.maxPhase || 1}</td><td className="num">{gs.length}</td><td className="num">{avg}%</td><td>{date(c.createdAt)}</td>
+                  <td>4 DML</td><td className="num">{gs.length}</td><td className="num">{avg}%</td><td>{date(c.createdAt)}</td>
                 </tr>);
             })}</tbody></table>
         )}
@@ -94,13 +94,13 @@ function Home() {
             })}</tbody></table>
         )}
         {tab === 'kelompok' && (
-          <table className="gtable"><thead><tr><th>Kelompok</th><th>Kelas</th><th>Langkah</th><th style={{ textAlign: 'right' }}>Progres</th><th style={{ textAlign: 'right' }}>XP</th><th style={{ textAlign: 'right' }}>Salah</th><th style={{ textAlign: 'right' }}>Nilai</th><th>Aktivitas</th></tr></thead>
+          <table className="gtable"><thead><tr><th>Kelompok</th><th>Kelas</th><th>Langkah</th><th style={{ textAlign: 'right' }}>Progres</th><th style={{ textAlign: 'right' }}>Skor</th><th style={{ textAlign: 'right' }}>Kesalahan</th><th style={{ textAlign: 'right' }}>Nilai</th><th>Aktivitas</th></tr></thead>
             <tbody>{gRows.length === 0 ? <tr><td colSpan={8} className="muted">Tidak ada kelompok.</td></tr> : gRows.map((g) => (
               <tr key={g.classCode + g.id} className="click" tabIndex={0} onClick={() => open(g)} onKeyDown={(e) => e.key === 'Enter' && open(g)}>
                 <td><b>{g.name}</b><div className="muted" style={{ fontSize: 12, fontWeight: 500 }}>{g.members || '–'}</div></td>
                 <td><code style={{ fontWeight: 500 }}>{g.classCode}</code><div className="muted" style={{ fontSize: 12, fontWeight: 500 }}>{classByCode[g.classCode]?.name || '–'}</div></td>
                 <td style={{ fontWeight: 500, fontSize: 14 }}>{currentLabel(g)}</td>
-                <td className="num">{pct(g)}%</td><td className="num">{g.xp || 0}</td><td className="num">{g.stats?.wrong || 0}</td><td className="num">{finalScore(g) ?? '–'}</td>
+                <td className="num">{pct(g)}%</td><td className="num">{totalOf(g)}</td><td className="num">{mistakesOf(g)}</td><td className="num">{finalScore(g) ?? '–'}</td>
                 <td style={{ whiteSpace: 'nowrap', fontSize: 13, fontWeight: 500 }}><span className={'dot' + (isLive(g) ? ' live' : '')} />{ago(g.updatedAt)}</td>
               </tr>))}</tbody></table>
         )}

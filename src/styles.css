@@ -771,3 +771,4 @@ a.btn{text-decoration:none}
 .stat .ic-badge{width:18px;height:18px;background:var(--b-urut);border-radius:5px;padding:2px}
 .hud{gap:4px}
 @media (max-width:760px){.hud-sep{display:none}}
+.lb li{grid-template-columns:30px 1fr auto auto}

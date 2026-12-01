@@ -7,7 +7,8 @@ import Student from './student/Student';
 import Teacher from './teacher/Teacher';
 import Admin from './admin/Admin';
 import Info from './pages/Info';
-import Memo from './student/Memo';
+import { Wallpaper, DeskIcon, Evidence } from './desk/art';
+import './desk/desk.css';
 
 function Landing() {
   return (
@@ -23,18 +24,21 @@ function Landing() {
 
       <section className="hero">
         <div>
-          <span className="label">Kasus 2 · Manipulasi data (DML)</span>
-          <h1>Harga <span className="mark">kacau</span> di Gerai Kopdes</h1>
-          <p className="lede">Satu perintah UPDATE tanpa WHERE membuat semua harga jadi Rp9.000.000. Kelompok siswa menyelidiki dan memperbaikinya dengan SELECT, INSERT, UPDATE, dan DELETE dalam lima fase LKPD, sementara guru memantau dari dashboard.</p>
+          <span className="label">Kopdes Sukamaju · 4 kasus DML</span>
+          <h1>Tangkap pelakunya dengan <span className="mark">kueri</span></h1>
+          <p className="lede">Kelompok siswa membuka komputer Tim Data Kopdes, membaca manual, memeriksa barang bukti, lalu menyusun SELECT, INSERT, UPDATE, dan DELETE dari blok untuk menemukan pelaku. Guru memantau progres dan skor setiap kasus.</p>
           <div className="hero-actions">
             <Link className="btn" to="/main">Masuk sebagai siswa</Link>
             <Link className="btn ghost" to="/guru">Dashboard guru</Link>
           </div>
           {MODE === 'demo' && <p className="demo-line" style={{ marginTop: 16, paddingBottom: 0 }}>Mode demo: data tersimpan di browser ini dan tersinkron antar-tab. Buka dashboard guru dan game siswa di dua tab untuk mencoba.</p>}
         </div>
-        <div className="hero-desk" aria-label="Memo insiden dari Kopdes">
-          <span className="pin-dot" aria-hidden="true" />
-          <Memo />
+        <div className="pv-monitor" aria-label="Tampilan desktop LupOS">
+          <div className="pv-screen">
+            <Wallpaper kind="gudang" className="desk-wall" />
+            <div className="pv-icons">{[['pesan', 'Pesan'], ['manual', 'Manual'], ['bukti', 'Barang Bukti'], ['cari', 'Pencarian'], ['tangkap', 'Penangkapan']].map(([k, l]) => <span key={k}><DeskIcon name={k} size={34} /><small>{l}</small></span>)}</div>
+            <div className="pv-win"><div className="oswin-bar"><DeskIcon name="bukti" size={14} /><span>Barang Bukti · kasus 1</span></div><Evidence art="cctv" /></div>
+          </div>
         </div>
       </section>
 
@@ -44,9 +48,9 @@ function Landing() {
           <h3>Mulai dalam 4 langkah</h3>
           <ol>
             <li>Pilih Masuk sebagai siswa, lalu masukkan kode kelas dari guru</li>
-            <li>Isi nama kelompok dan anggota, satu perangkat untuk satu kelompok</li>
-            <li>Ikuti pin di papan penyelidikan dari Fase 1 sampai Fase 5</li>
-            <li>Susun kueri dari blok, jalankan, lalu kumpulkan XP dan lencana</li>
+            <li>Baca surat kasus di Pesan dan pelajari babnya di Manual</li>
+            <li>Periksa barang bukti, lalu susun kueri dari blok di Pencarian</li>
+            <li>Tangkap pelakunya, lalu lanjut ke kasus berikutnya</li>
           </ol>
           <Link to="/panduan/siswa">Panduan lengkap siswa →</Link>
         </div>
@@ -56,8 +60,8 @@ function Landing() {
           <ol>
             <li>Buka Dashboard guru, lalu daftar atau masuk dengan email</li>
             <li>Buat kelas dan tampilkan kodenya di proyektor</li>
-            <li>Buka fase satu per satu di Kendali fase</li>
-            <li>Pantau progres, beri nilai, dan unduh rekap CSV</li>
+            <li>Pantau kasus yang sudah diselesaikan setiap kelompok</li>
+            <li>Lihat skor per kasus dan unduh rekap CSV</li>
           </ol>
           <Link to="/panduan/guru">Panduan lengkap guru →</Link>
         </div>

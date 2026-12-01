@@ -17,7 +17,7 @@ function Classes({ t }) {
   const make = async (e) => { e.preventDefault(); if (name.trim().length < 2) return; setBusy(true); try { const code = await createClass(t, name.trim()); setName(''); nav('/guru/' + code); } finally { setBusy(false); } };
   return (
     <>
-      <div className="dash-head"><div><span className="label">Dashboard guru · Kasus 2 (DML)</span><h2>Kelas saya</h2></div>
+      <div className="dash-head"><div><span className="label">Dashboard guru · KasusQL (DML)</span><h2>Kelas saya</h2></div>
         <div className="row">{!guide && <button className="btn ghost sm" type="button" onClick={() => toggleGuide(true)}>Tampilkan panduan</button>}<Link className="btn ghost sm" to="/panduan/guru">Panduan lengkap</Link></div></div>
       {guide && (
         <div className="card" style={{ marginBottom: 18, borderColor: 'var(--lamp-d)' }}>
@@ -33,7 +33,7 @@ function Classes({ t }) {
       {list === null ? <Lup size={60} /> : list.length === 0 ? <p className="muted" style={{ fontWeight: 500 }}>Belum ada kelas.</p> : (
         <div className="class-list">{list.map((c) => (
           <button key={c.code} type="button" className="class-card" onClick={() => nav('/guru/' + c.code)}>
-            <span className="label">Kasus 2 · Fase dibuka 1–{c.maxPhase || 1}</span><b>{c.name}</b><code>{c.code}</code>
+            <span className="label">KasusQL · 4 kasus DML</span><b>{c.name}</b><code>{c.code}</code>
             <span className="muted" style={{ fontSize: 12, fontWeight: 500 }}>Dibuat {new Date(c.createdAt).toLocaleDateString('id-ID')}</span>
           </button>))}</div>
       )}
